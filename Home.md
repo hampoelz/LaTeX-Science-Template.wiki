@@ -23,6 +23,7 @@
 **Git and GitHub integration**
 - Fully compatible with git version control
 - Automatic generation of a version history in the document
+- Automatic creation of a pull request if the template has been updated _(if GitHub is used)_
 - Automatically create and publish the document to GitHub _(if GitHub is used)_
 
 **Customizable**
