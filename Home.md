@@ -16,6 +16,14 @@
 - Supports [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop), [LaTeX Utilities](https://marketplace.visualstudio.com/items?itemName=tecosaur.latex-utilities), [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) and [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) and many more popular extensions
 - Use the flexibility of VS Code to edit your documents on the device of your choice and customize your IDE to your needs
 
+**For technical and scientific use**
+- Draw electrical circuits and components with the circuitikz package
+- Perform symbolic and numerical calculations, solve equations, differentiate and integrate functions, and more right in your document using the fully integrated [SageMath](https://www.sagemath.org/) computer algebra system
+- Generate Bode diagrams from a transfer function, as well as visualize step response and group delay
+- Import simulations from LTSpice for further analysis, visualization or calculation
+- Create measurement data tables and perform direct smoothing and/or visualization of the data
+- Print numbers _(integers, real and complex numbers, and vector and matrices)_ beautified in the document, making them easier to read and interpret
+
 **Easy Updates**
 - Keep your documents up to date with the template
 - Notification of updates when opening the project
