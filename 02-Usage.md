@@ -9,4 +9,24 @@ As this template is based on the base template _([hampoelz/LaTeX-Template](https
 
 # Project folder structure
 
+The template uses a common folder structure to keep even larger documents organized. Therefore it is recommended to stick to this folder structure. However, it is not absolutely necessary. In the following overview only the folders and files are listed, which were added in this template. A listing and description of the remaining folders and files can be found in the base template: [hampoelz/LaTeX-Template/wiki/02-Usage#project-folder-structure](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#project-folder-structure).
+
+```
+LaTeX-Document/
+ +-- helpers/           # 
+ |   +-- __init__.tex   # 
+ |   +-- bode.sage      # 
+ |   +-- format.sage    # 
+ |   +-- ltspice.sage   # 
+ |   +-- measures.sage  # 
+ +-- scripts/
+ |   +-- sage.bat       # 
+ |   +-- ...
+ +-- styles/
+ |   +-- science.sty    # 
+ |   +-- ...
+ +-- tests/
+ +-- ...
+```
+
 > ⚠ Work in Progress ⚠ ... further information will be available soon
