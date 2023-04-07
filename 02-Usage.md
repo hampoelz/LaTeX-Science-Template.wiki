@@ -30,17 +30,17 @@ The template uses a common folder structure to keep even larger documents organi
 
 ```
 LaTeX-Document/
- +-- helpers/           # 
- |   +-- __init__.tex   # 
- |   +-- format.sage    # 
- |   +-- lti.sage       # 
- |   +-- ltspice.sage   # 
- |   +-- measures.sage  # 
+ +-- helpers/              # 
+ |   +-- __init__.tex      # 
+ |   +-- format.sage       # 
+ |   +-- ltspice.sage      # 
+ |   +-- measures.sage     # 
+ |   +-- tf_analysis.sage  # 
  +-- scripts/
- |   +-- sage.bat       # 
+ |   +-- sage.bat          # 
  |   +-- ...
  +-- styles/
- |   +-- science.sty    # 
+ |   +-- science.sty       # 
  |   +-- ...
  +-- tests/
  +-- ...
