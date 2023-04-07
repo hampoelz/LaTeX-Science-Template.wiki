@@ -61,7 +61,7 @@ Regardless of the installation method you choose, you have to add a [wrapper scr
 After everything is installed, set up your document based on this template:
 
 1. The first thing you need to do is create a new folder where the document will come
-2. Initialized a new Git repository in this folder using the `git init` command
+2. Initialize a new Git repository in this folder using the `git init` command
 3. Run the following command:
 
 ```ps
