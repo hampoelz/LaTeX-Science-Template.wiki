@@ -2,6 +2,23 @@
 
 * [Basics](#basics)
 * [Project folder structure](#project-folder-structure)
+* Integrated computer algebra system (SageMath)
+* Preconfigured functions
+  * Import LTSpice simulations
+  * Measurement data analysis
+    * Tabulating
+    * Plotting
+    * Smoothing
+  * Transfer function analysis
+    * Bode diagram
+    * Step response
+    * Group delay
+* Preconfigured commands
+  * Include SVGs
+  * Print variables
+* Preconfigured packages
+  * Draw circuits _(circuitikz)_
+  * Print numbers _(siunitx)_
 
 # Basics
 
@@ -15,8 +32,8 @@ The template uses a common folder structure to keep even larger documents organi
 LaTeX-Document/
  +-- helpers/           # 
  |   +-- __init__.tex   # 
- |   +-- bode.sage      # 
  |   +-- format.sage    # 
+ |   +-- lti.sage       # 
  |   +-- ltspice.sage   # 
  |   +-- measures.sage  # 
  +-- scripts/
