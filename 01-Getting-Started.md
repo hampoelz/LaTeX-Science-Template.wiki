@@ -11,7 +11,9 @@
 
 This project comes with script that will install and configure all the necessary software on first run and set up your document based on this template. No administrative permissions are required.
 
-> _**Note:** This will install SageMath v9.2 which was released in 2020. Since this is the latest, well working SageMath version, that also provides pre-built Windows binaries. If you need a specific version of SageMath, you should consider a manual installation._
+**Important:** If you installed TeXLive before April 2023, upgrade your installation to TeXLive 2023 or a newer version, before running the installation script.
+
+> _**Note:** This script will install SageMath v9.2 which was released in 2020. Since this is the latest, well working SageMath version, that also provides pre-built Windows binaries. If you need a specific version of SageMath, you should consider a manual installation._
 
 _Depending on what programs you have already installed **up to ~10 GB** could be downloaded and installed._
 
@@ -46,6 +48,8 @@ _See [Usage](https://github.com/hampoelz/LaTeX-Science-Template/wiki/02-Usage) s
 
 > **It is not recommended to use MikTeX!** If you still want to use MikTeX, make sure you have a [perl](https://www.perl.org/) distribution _([strawberry-perl](https://strawberryperl.com/) for example)_ installed on your system.
 
+**Important:** If you installed TeXLive before April 2023, upgrade your installation to TeXLive 2023 or a newer version.
+
 Note that there are some important things to keep in mind when installing SageMath manually:
 
 - If you choose to use the [pre-built SageMath Windows binaries](https://github.com/sagemath/sage-windows/releases/tag/0.6.2-9.2), please note that the latest version that works well is SageMath v9.2 which was released in 2020. According to the SageMath documentation, it is recommended to install SageMath via WSL2.
@@ -76,46 +80,32 @@ _See [Usage](https://github.com/hampoelz/LaTeX-Science-Template/wiki/02-Usage) s
 
 - [git](https://git-scm.com/)
 - [vs-code](https://code.visualstudio.com/)
+- [sagemath](https://www.sagemath.org/)
+- [sagetex](https://github.com/sagemath/sagetex)
 - [texlive-full](https://www.tug.org/texlive/)
 - [jq](https://stedolan.github.io/jq/) (only required on devices with ARM architecture)
 
-If you're using a Debian-based distribution, use these commands to install everything:
+Be aware that many Linux distributions do not provide up-to-date TeXLive and SageMath binaries, especially Debian and Ubuntu. **According to the SageMath documentation, you should not use any version of Sage older than 9.2! Furthermore, the template requires at least TexLive version 2023!** For information about the versions of SageMath packages in different distributions, visit [repology.org: sagemath](https://repology.org/project/sagemath/versions). For TeXLive packages visit [repology.org: texlive](https://repology.org/project/texlive/versions).
 
-> ⚠️ Warning
->
-> The `texlive-full` package takes up around 6GB of disk space, you can save around 3GB by installing texlive without docs, lang packs and cjk packs. Below you will find a tutorial.
+Therefore, it is recommended to use an ArchLinux-based distribution, as the latest packages are available there:
 
 ```bash
-# Install git, perl and jq
-sudo apt install git perl jq
+# Install git, perl, jq, texlive, sagemath and sagetex
+sudo pacman -S git perl jq texlive-most texlive-latexextra texlive-bibtexextra biber sagemath sagetex
 
 # Install vs-code
-# credits: https://code.visualstudio.com/docs/setup/linux
-sudo apt install wget gpg
-wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
-sudo install -D -o root -g root -m 644 packages.microsoft.gpg /etc/apt/keyrings/packages.microsoft.gpg
-sudo sh -c 'echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
-rm -f packages.microsoft.gpg
-
-sudo apt install apt-transport-https
-sudo apt update
-sudo apt install code
-
-# Install texlive-full ...
-sudo apt install texlive-full
-
-# ... or install texlive-full without docs, lang packs and cjk packs ...
-# credits: https://gist.github.com/shivams/0e62b79aaef345560c11aa1862b7029c
-sudo apt install `sudo apt --assume-no install texlive-full | awk '/The following additional packages will be installed/{f=1;next} /Suggested packages/{f=0} f' | tr ' ' '\n' | grep -vP 'doc$' | grep -vP 'texlive-lang' | grep -vP 'latex-cjk' | tr '\n' ' '`
-
-# ... and install the language packs selectively. For example:
-sudo apt install texlive-lang-english texlive-lang-european texlive-lang-german
+sudo pacman -S --needed git base-devel
+git clone https://aur.archlinux.org/visual-studio-code-bin.git
+cd visual-studio-code-bin
+makepkg -si
 ```
+
+> **⚠️ Warning:** If you're using a Debian-based distribution, the `texlive-full` package takes up around 6GB of disk space, you can save around 3GB by installing texlive without docs, lang packs and cjk packs. You can find a tutorial for this at https://gist.github.com/shivams/0e62b79aaef345560c11aa1862b7029c
 
 After everything is installed, you can now set up your document based on this template:
 
 1. Create a folder
-2. Initialized a new Git repository in this folder
+2. Initialize a new Git repository in this folder
 3. Run the following command:
 
 ```bash
