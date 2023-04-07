@@ -80,10 +80,10 @@ _See [Usage](https://github.com/hampoelz/LaTeX-Science-Template/wiki/02-Usage) s
 
 - [git](https://git-scm.com/)
 - [vs-code](https://code.visualstudio.com/)
-- [sagemath](https://www.sagemath.org/)
+- [sagemath](https://www.sagemath.org/) _(at least v9.2)_
 - [sagetex](https://github.com/sagemath/sagetex)
-- [texlive-full](https://www.tug.org/texlive/)
-- [jq](https://stedolan.github.io/jq/) (only required on devices with ARM architecture)
+- [texlive-full](https://www.tug.org/texlive/) _(at least version 2023)_
+- [jq](https://stedolan.github.io/jq/) _(only required on devices with ARM architecture)_
 
 Be aware that many Linux distributions do not provide up-to-date TeXLive and SageMath binaries, especially Debian and Ubuntu. **According to the SageMath documentation, you should not use any version of Sage older than 9.2! Furthermore, the template requires at least TexLive version 2023!** For information about the versions of SageMath packages in different distributions, visit [repology.org: sagemath](https://repology.org/project/sagemath/versions). For TeXLive packages visit [repology.org: texlive](https://repology.org/project/texlive/versions).
 
