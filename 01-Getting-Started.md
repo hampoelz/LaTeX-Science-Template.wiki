@@ -48,7 +48,7 @@ _See [Usage](https://github.com/hampoelz/LaTeX-Science-Template/wiki/02-Usage) s
 
 Note that there are some important things to keep in mind when installing SageMath manually:
 
-- If you chose to use the [pre-built SageMath Windows binaries](https://github.com/sagemath/sage-windows/releases/tag/0.6.2-9.2), please note that the latest version that works well is SageMath v9.2. However, according to the SageMath documentation, it is recommended to install SageMath via WSL2.
+- If you chose to use the [pre-built SageMath Windows binaries](https://github.com/sagemath/sage-windows/releases/tag/0.6.2-9.2), please note that the latest version that works well is SageMath v9.2 which was released in 2020. According to the SageMath documentation, it is recommended to install SageMath via WSL2.
 
 - If you choose to install SageMath via [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install), be aware that many Linux distributions do not provide up-to-date SageMath binaries, especially Debian and Ubuntu. **According to the SageMath documentation, you should not use any version of Sage older than 9.2!** For information about the versions of SageMath packages in different distributions, visit [repology.org: sagemath](https://repology.org/project/sagemath/versions).
 
