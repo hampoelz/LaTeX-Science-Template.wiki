@@ -6,7 +6,7 @@
 * [Project folder structure](#project-folder-structure)
 * [Integrated computer algebra system](#integrated-computer-algebra-system) _(sagemath / sagetex)_
   * [Executing/Typesetting code](#executingtypesetting-code)
-  * [Printing variables and numbers](#printing-variables-and-numbers)
+  * [Printing results](#printing-results)
   * [Inserting graphics and plots](#inserting-graphics-and-plots)
 * Preconfigured functions
   * Import LTSpice simulations
@@ -20,7 +20,7 @@
     * Group delay
 * Preconfigured commands
   * Include SVGs
-  * Print variables
+  * Print/Format numbers, objects and variables
 * Preconfigured packages
   * Draw circuits _(circuitikz)_
   * Print numbers _(siunitx)_
@@ -55,11 +55,11 @@ LaTeX-Document/
 
 The template fully integrates the free open source mathematics system SageMath. It covers many aspects of mathematics, such as algebra, combinatorics, graph theory, numerics, number theory, analysis and statistics. It is based on existing open source packages, such as NumPy, SciPy, matplotlib, Sympy, Maxima, GAP, FLINT, R and many more. You can use the combined power of these packages via a common Python-based language.
 
-It allows you to write Sage/Python code on the fly and easily access defined variables all over your document:
+To combine the power of SageMath and LaTeX, the template uses the sagtex package. It allows you to write Sage/Python code on the fly and easily access defined variables inside your document. 
 
 ## Executing/Typesetting code
 
-There are several environments for typesetting and/or executing blocks of Sage/Python code:
+There are several LaTeX environments for typesetting and/or executing blocks of Sage and Python code:
 
 - `sageblock`: Code written in this environment will be typeset into your document and executed. You can therefore print results or other defined variables later in your document.
 
@@ -67,11 +67,15 @@ There are several environments for typesetting and/or executing blocks of Sage/P
 
 - `sageverbatim`: This environment is the opposite of the one above. Whatever you type will be typeset, but not executed. This allows you to typeset pseudo-code, code that will fail, or take too much time to execute.
 
-## Printing variables and numbers
+## Printing results
 
-- `\var`
-- `\sage`
-- `\sagestr`
+There are also several ways to print results or values of other Python variables to your document. The most preferred way is to use the preconfigured LaTeX command `\var` as it automatically chooses the best formatting for you. This ensures that your output is best possible to read and interpret.
+
+- `\var{<Sage code>}`: Takes whatever Sage code you give it, and formats its output using LaTeX to display results simply and nicely in the document. Depending on the object, the best possible representation is chosen. If there is no mathematical object, simple text will be printed. You can fully customize the number format and also add SI units directly to the result. For more details see section [Print/Format numbers, objects and variables](#printformat-numbers-objects-and-variables)
+
+- `\sage{<Sage code>}`: This command is similar to `\var`, but the output is not fine-tuned and the formatting of numbers is not configurable. This can lead to difficult readability, especially for numbers.
+
+- `\sagestr{<Sage code>}`: This command is identical to `\sage`, but it does not format the output for the code you give it using LaTeX. It simply executes the Sage code and transfers the result to your document.
 
 ## Inserting graphics and plots
 
