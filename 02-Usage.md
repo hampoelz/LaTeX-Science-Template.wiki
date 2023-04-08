@@ -29,6 +29,8 @@
 
 As this template is based on the base template _([hampoelz/LaTeX-Template](https://github.com/hampoelz/LaTeX-Template))_ and adds only some commands and configurations for technical and scientific use, it is assumed that you are already familiar with the basics of the base template. On this page only the added commands and configurations are documented. The basic documentation of the base template can be found at [hampoelz/LaTeX-Template/wiki/02-Usage](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage). Knowledge about Python and SageMath is also recommended for the use of the template.
 
+To help you get started with SageMath, here is a useful overview: [doc.sagemath.org/html/en/](https://doc.sagemath.org/html/en/). You can also play around a bit, and test your code by using SageMathCell to run your Sage code online before you use it: [sagecell.sagemath.org](https://sagecell.sagemath.org/)
+
 # Project folder structure
 
 The template uses a common folder structure to keep even larger documents organized. Therefore it is recommended to stick to this folder structure. However, it is not absolutely necessary. In the following overview only the folders and files are listed, which were added in this template. A listing and description of the remaining folders and files can be found in the base template: [hampoelz/LaTeX-Template/wiki/02-Usage#project-folder-structure](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#project-folder-structure).
