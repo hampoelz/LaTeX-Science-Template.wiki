@@ -1,3 +1,5 @@
+> ⚠ Work in Progress ⚠ ... further information will be available soon
+
 **Table of contents**
 
 * [Basics](#basics)
@@ -70,5 +72,3 @@ It allows you to write Sage/Python code on the fly and easily access or print de
 # Inserting graphics and plots
 
 - `\sageplot`
-
-> ⚠ Work in Progress ⚠ ... further information will be available soon
