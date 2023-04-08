@@ -2,7 +2,10 @@
 
 * [Basics](#basics)
 * [Project folder structure](#project-folder-structure)
-* Integrated computer algebra system (SageMath)
+* [Integrated computer algebra system](#integrated-computer-algebra-system) _(sagemath / sagetex)_
+  * [Executing/Typesetting code](#executingtypesetting-code)
+  * [Printing variables and numbers](#printing-variables-and-numbers)
+  * [Inserting graphics and plots](#inserting-graphics-and-plots)
 * Preconfigured functions
   * Import LTSpice simulations
   * Measurement data analysis
@@ -45,5 +48,27 @@ LaTeX-Document/
  +-- tests/
  +-- ...
 ```
+
+# Integrated computer algebra system
+
+The template fully integrates the free open source mathematics system SageMath. It covers many aspects of mathematics, such as algebra, combinatorics, graph theory, numerics, number theory, analysis and statistics. It is based on existing open source packages, such as NumPy, SciPy, matplotlib, Sympy, Maxima, GAP, FLINT, R and many more. You can use the combined power of these packages via a common Python-based language.
+
+It allows you to write Sage/Python code on the fly and easily access or print defined variables all over your document.
+
+# Executing/Typesetting code
+
+- `sageblock`
+- `sagesilent`
+- `sageverbatim`
+
+# Printing variables and numbers
+
+- `\var`
+- `\sage`
+- `\sagestr`
+
+# Inserting graphics and plots
+
+- `\sageplot`
 
 > ⚠ Work in Progress ⚠ ... further information will be available soon
