@@ -59,9 +59,13 @@ It allows you to write Sage/Python code on the fly and easily access defined var
 
 ## Executing/Typesetting code
 
-- `sageblock`
-- `sagesilent`
-- `sageverbatim`
+There are several environments for typesetting and/or executing blocks of Sage/Python code:
+
+- `sageblock`: Code written in this environment will be typeset into your document and executed. You can therefore print results or other defined variables later in your document.
+
+- `sagesilent`: This environment is like sageblock, but it does not typeset any of the code - it only executes it. This is useful if you just want to access your results without showing the code in your document.
+
+- `sageverbatim`: This environment is the opposite of the one above. Whatever you type will be typeset, but not executed. This allows you to typeset pseudo-code, code that will fail, or take too much time to execute.
 
 ## Printing variables and numbers
 
