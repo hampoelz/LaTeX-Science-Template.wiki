@@ -122,4 +122,23 @@ this will produce:
 
 ## Inserting graphics and plots
 
-- `\sageplot`
+You can also include plots WITHOUT the need to manually create a plot, export it as an EPS or PDF file and insert it yourself with the correct file name:
+
+- `\sageplot{<graphics obj>}`: Plots the given Sage graphics object and inserts it into your document. It does not have to actually be a plot of a function, it can be any Sage graphics object.
+
+Additional information can be found in the "Graphics and Plotting" section of the sagetex documentation: [sagetex.pdf](http://mirrors.ctan.org/macros/latex/contrib/sagetex/sagetex.pdf)
+
+**❗ Important:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document.
+
+> You need only worry about the logical/mathematical structure of your document ("I need a plot of the sine curve over the interval [0, 2π] here"), while SageTeX takes care of the gritty details of producing the file and sourcing it into your document.
+
+You can insert a plot of a sine curve by writing this:
+
+```tex
+Here is a lovely graph of the sine curve:
+\sageplot[width=.75\textwidth]{plot(sin(x), x, 0, 2*pi)}
+```
+
+in your document, it produces:
+
+![image](https://user-images.githubusercontent.com/28979769/230739368-106181f6-473c-40a9-a148-d7c5bae63c8b.png)
