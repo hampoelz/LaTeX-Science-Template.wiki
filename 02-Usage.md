@@ -8,13 +8,13 @@
   * [Executing inline code / Printing results](#executing-inline-code--printing-results)
   * [Executing/Typesetting code](#executingtypesetting-code)
   * [Inserting graphics and plots](#inserting-graphics-and-plots)
-* Preconfigured functions
-  * Import LTSpice simulations
-  * Measurement data analysis
+* [Preconfigured functions](#preconfigured-functions)
+  * [Import LTSpice simulations](#import-ltspice-simulations)
+  * [Measurement data analysis](#measurement-data-analysis)
     * Tabulating
     * Plotting
     * Smoothing
-  * Transfer function analysis
+  * [Transfer function analysis](#transfer-function-analysis)
     * Bode diagram
     * Step response
     * Group delay
@@ -146,6 +146,115 @@ Here is a lovely graph of the sine curve:
 in your document, it produces:
 
 ![image](https://user-images.githubusercontent.com/28979769/230739368-106181f6-473c-40a9-a148-d7c5bae63c8b.png)
+
+# Preconfigured functions
+
+The template includes some preconfigured SageMath functions to simplify common scenarios:
+
+## Import LTSpice simulations
+
+LTSpice is a popular tool for circuit simulation and analysis. However, it does not provide a good way to insert high-quality simulation plots into documents. Taking screenshots of them is definitely not recommended, as this often leads to inconsistent sizes and poor quality. Furthermore, the axis labels are not optimal, which makes the plots look unprofessional.
+
+Fortunately, the template comes with functions that allow you to import simulation data directly into your LaTeX document and plot it using SageMath. You can even process the data further if you need to. This is a powerful and flexible solution for including high-quality simulation plots in your document. 
+
+### Exporting the simulation data from LTSpice
+
+Before you can import simulations into you document, you need to export the data from LTSpice. To do this, follow these steps:
+
+1. **Design and run your simulation in LTSpice**
+2. **Right-click on the simulation plot and select `File` > `Export data as text`**
+3. **Select the location for the exported data.** Since you want to import the data into your document, it is recommended to save the file in your document folder. _For example, you could create a subdirectory `src/simulations/` and save exported data there._
+4. **Select the correct waveforms you want to export.** Select multiple waveforms by holding down the <kbd>ctrl</kbd> key while clicking. You can access each waveform you selected later in your analysis.
+5. **For AC simulations, select a format between Cartesian and polar coordinates.** Select the appropriate format for your needs. _This option is not available for other simulation types._
+6. **Click the "Export" button to save the data to the specified file.** Finally, you can import this data into your document for further processing.
+
+### Importing and plotting simulation data
+
+To access your simulation data, use the `LTSpice` class, which is available in the Sage environments. The class provides the following functions to import your data based on the format:
+
+- `plot_data(<file>)`: Imports time domain data. Returns a dictionary containing the simulation data for each waveform.
+- `plot_data_polar(<file>)`: Imports frequency domain data in polar form. Returns a dictionary containing the magnitude and phase data for each waveform.
+- `plot_data_cartesian(<file>)`: Imports frequency domain data in cartesian form. Returns a dictionary containing the magnitude and phase data for each waveform. _During the import process, the data is converted into the polar form._
+
+The waveform data is already merged and can be plotted directly after selecting the desired waveform:
+
+```tex
+\begin{sagesilent}
+    simulation_data = LTSpice.plot_data("src/simulations/circuit.txt")
+    simulation_data_Vout = simulation_data["V(out)"]
+
+    simulation_plot = list_plot(
+        simulation_data_Vout,
+        axes_labels=["Time in $\\unit{\\second}$", "$V_{out}$ in $\\unit{\\volt}$"],
+        axes_labels_size=1,
+        gridlines=True,
+        plotjoined=True,
+        frame=True
+    )
+\end{sagesilent}
+
+\begin{figure}
+    \centering
+    \sageplot{simulation_plot}
+    \caption{Output characteristic \textbf{$V_{out} = f(t)$} of a ltspice simulation}
+\end{figure}
+```
+
+```tex
+\begin{sagesilent}
+    simulation_data = LTSpice.plot_data_polar("src/simulations/bode.txt")
+    simulation_data_mag, simulation_data_pha = simulation_data["V(out)"]
+
+    simulation_plot_mag = list_plot(
+        simulation_data_mag,
+        scale='semilogx',
+        figsize=[5,2],
+        axes_labels=["Frequency in $\\unit{\\hertz}$", "Magnitude in $\\unit{\\decibel}$"],
+        axes_labels_size=1,
+        gridlines=True,
+        plotjoined=True,
+        frame=True
+    )
+
+    simulation_plot_pha = list_plot(
+        simulation_data_pha,
+        scale='semilogx',
+        figsize=[5,2],
+        axes_labels=["Frequency in $\\unit{\\hertz}$", "Phase in $\\unit{\\degree}$"],
+        axes_labels_size=1,
+        gridlines=True,
+        plotjoined=True,
+        frame=True
+    )
+\end{sagesilent}
+
+\begin{figure}
+    \centering
+    \begin{subfigure}{\textwidth}
+        \centering
+        \sageplot{simulation_plot_mag}
+    \end{subfigure}
+    \quad
+    \begin{subfigure}{\textwidth}
+        \centering
+        \sageplot{simulation_plot_pha}
+    \end{subfigure}
+    \caption{Magnitude and phase response of a ltspice simulation}
+\end{figure}
+```
+
+If you would like to use the simulation data for further analysis, please note that the data has been merged with `data = list(zip(x, y))` to allow direct plotting. To extract the x and y values back, use `x, y = list(zip(*data))`:
+
+```python
+simulation_data = LTSpice.plot_data("src/simulations/circuit.txt")
+simulation_data_Vout = simulation_data["V(out)"]
+
+time, volts = list(zip(*simulation_data_Vout))
+```
+
+## Measurement data analysis
+
+## Transfer function analysis
 
 # Todo
 
