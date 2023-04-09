@@ -57,7 +57,7 @@ LaTeX-Document/
 
 The template fully integrates the free open source mathematics system SageMath. It covers many aspects of mathematics, such as algebra, combinatorics, graph theory, numerics, number theory, analysis and statistics. It is based on existing open source packages, such as NumPy, SciPy, matplotlib, Sympy, Maxima, GAP, FLINT, R and many more. You can use the combined power of these packages via a common Python-based language.
 
-To combine the power of SageMath and LaTeX, the template uses the sagtex package. It allows you to write Sage/Python code on the fly and easily access defined variables inside your document. 
+To combine the power of SageMath and LaTeX, the template uses the sagtex package. It allows you to write Sage/Python code on-the-fly and easily access defined variables inside your document. 
 
 ## Executing inline code / Printing results
 
@@ -130,7 +130,9 @@ You can also include plots WITHOUT the need to manually create a plot, export it
 
 - `\sageplot{<graphics obj>}`: Plots the given Sage graphics object and inserts it into your document. It does not have to actually be a plot of a function, it can be any Sage graphics object.
 
-Additional information can be found in the "Graphics and Plotting" section of the sagetex documentation: [sagetex.pdf](http://mirrors.ctan.org/macros/latex/contrib/sagetex/sagetex.pdf)
+Additional information about `\sageplot` can be found in the "Graphics and Plotting" section of the sagetex documentation: [sagetex.pdf](http://mirrors.ctan.org/macros/latex/contrib/sagetex/sagetex.pdf)
+
+To help you get started with plotting, here is a useful overview: [doc.sagemath.org/html/en/reference/plotting/](https://doc.sagemath.org/html/en/reference/plotting/)
 
 **❗ Important:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document.
 
