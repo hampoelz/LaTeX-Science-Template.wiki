@@ -11,7 +11,7 @@
 
 This project comes with script that will install and configure all the necessary software on first run and set up your document based on this template. No administrative permissions are required.
 
-**Important:** If you installed TeXLive before April 2023, upgrade your installation to TeXLive 2023 or a newer version, before running the installation script.
+**Important:** If you have already installed TeXLive before April 2023, update your installation to TeXLive 2023 or a newer version before running the installation script.
 
 > _**Note:** This script will install SageMath v9.2 which was released in 2020. Since this is the latest, well working SageMath version, that also provides pre-built Windows binaries. If you need a specific version of SageMath, you should consider a manual installation._
 
@@ -38,17 +38,17 @@ _See [Usage](https://github.com/hampoelz/LaTeX-Science-Template/wiki/02-Usage) s
 
 **Required software**:
 
-- [git](https://gitforwindows.org/)
+- [git](https://gitforwindows.org/) _≥ v2.22_
 - [vs-code](https://code.visualstudio.com/)
-- [sagemath](https://www.sagemath.org/)
-- a TeX distribution _([miktex](https://miktex.org/) or [texlive](https://www.tug.org/texlive/) for example)_
+- [sagemath](https://www.sagemath.org/) _≥ v9.2_
+- a TeX distribution _([texlive](https://www.tug.org/texlive/) ≥ 2023 or [miktex](https://miktex.org/) for example)_
 - [latexmk](https://ctan.org/pkg/latexmk/)
 - [luatex](https://ctan.org/pkg/luatex)
 - [lacheck](https://ctan.org/pkg/lacheck)
 
-> **It is not recommended to use MikTeX!** If you still want to use MikTeX, make sure you have a [perl](https://www.perl.org/) distribution _([strawberry-perl](https://strawberryperl.com/) for example)_ installed on your system.
+> **It is not recommended to use MikTeX!** If you still want to use MikTeX, make sure you have a [perl](https://www.perl.org/) distribution _([strawberry-perl](https://strawberryperl.com/) for example)_ installed on your system and that the packages are up-to-date.
 
-**Important:** If you installed TeXLive before April 2023, upgrade your installation to TeXLive 2023 or a newer version.
+**Important:** If you have already installed TeXLive before April 2023, update your installation to TeXLive 2023 or a newer version.
 
 Note that there are some important things to keep in mind when installing SageMath manually:
 
@@ -78,11 +78,11 @@ _See [Usage](https://github.com/hampoelz/LaTeX-Science-Template/wiki/02-Usage) s
 
 **Required software**:
 
-- [git](https://git-scm.com/)
+- [git](https://git-scm.com/) _≥ v2.22_
 - [vs-code](https://code.visualstudio.com/)
-- [sagemath](https://www.sagemath.org/) _(at least v9.2)_
+- [sagemath](https://www.sagemath.org/) _≥ v9.2_
 - [sagetex](https://github.com/sagemath/sagetex)
-- [texlive-full](https://www.tug.org/texlive/) _(at least version 2023)_
+- [texlive-full](https://www.tug.org/texlive/) _≥ 2023_
 - [jq](https://stedolan.github.io/jq/) _(only required on devices with ARM architecture)_
 
 Be aware that many Linux distributions do not provide up-to-date TeXLive and SageMath binaries, especially Debian and Ubuntu. **According to the SageMath documentation, you should not use any version of Sage older than 9.2! Furthermore, the template requires at least TexLive version 2023!** For information about the versions of SageMath packages in different distributions, visit [repology.org: sagemath](https://repology.org/project/sagemath/versions). For TeXLive packages visit [repology.org: texlive](https://repology.org/project/texlive/versions).
