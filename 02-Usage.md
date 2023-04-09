@@ -144,3 +144,11 @@ Here is a lovely graph of the sine curve:
 in your document, it produces:
 
 ![image](https://user-images.githubusercontent.com/28979769/230739368-106181f6-473c-40a9-a148-d7c5bae63c8b.png)
+
+# Todo
+
+```
+% cultural style for circuits
+\ctikzset{european}                % european symbols
+\ctikzset{american}                % american symbols
+```
