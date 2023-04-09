@@ -210,7 +210,7 @@ The waveform data is already merged and can be plotted directly after selecting 
     my_simulation_plot_mag = list_plot(
         my_simulation_data_mag,
         scale='semilogx',
-        figsize=[5,2],
+        figsize=[5.5,2],
         axes_labels=["Frequency in $\\unit{\\hertz}$", "Magnitude in $\\unit{\\decibel}$"],
         axes_labels_size=1,
         gridlines=True,
@@ -221,7 +221,7 @@ The waveform data is already merged and can be plotted directly after selecting 
     my_simulation_plot_pha = list_plot(
         my_simulation_data_pha,
         scale='semilogx',
-        figsize=[5,2],
+        figsize=[5.5,2],
         axes_labels=["Frequency in $\\unit{\\hertz}$", "Phase in $\\unit{\\degree}$"],
         axes_labels_size=1,
         gridlines=True,
@@ -350,7 +350,7 @@ As an example, we plot the voltage as a function of the resistance. We have to d
 
     my_measured_data_plot = list_plot(
         my_measured_data.plot_data(index_RL, index_Ua),
-        figsize=[5,2],
+        figsize=[5.5,2],
         axes_labels=["$R$ in $\\unit{\\ohm}$", "$V$ in $\\unit{\\volt}$"],
         axes_labels_size=1
     )
@@ -385,7 +385,7 @@ As an example, we can smooth and interpolate our data and plot it. Again, we hav
 
     my_measured_data_smooth_plot += line(
         my_measured_data.g1d_smooth(index_R, index_U, sigma=0.75, connect=True),
-        figsize=[5,2],
+        figsize=[5.5,2],
         axes_labels=["$R$ in $\\unit{\\ohm}$", "$V$ in $\\unit{\\volt}$"],
         axes_labels_size=1,
         linestyle="--"
