@@ -310,7 +310,7 @@ After you initialised your Measures object, just insert the property `table` of 
 
 To ensure that the values in the table are printed uniformly, you can also round/expand them to a specific decimal place. To do this, you can specify the optional parameter `ndigits` when creating your Measures object:
 
-- `Measures(<titles>, <list of values>, <ndigits>)`: Initialise a Measures object and round/expand the values in the Measures table to `ndigits` decimal places.
+- `Measures(<titles>, <list of values>, <ndigits>)`: Initialise a Measures object and round/expand the values in the measures table to `ndigits` decimal places.
 
 You can specify a single number for the `ndigits` parameter to round all columns to the same number:
 
