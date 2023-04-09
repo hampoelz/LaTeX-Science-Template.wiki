@@ -174,19 +174,19 @@ Before you can import simulations into you document, you need to export the data
 
 To access your simulation data, use the `LTSpice` class, which is available in the Sage environments. The class provides the following functions to import your data based on the format:
 
-- `plot_data(<file>)`: Imports time domain data. Returns a dictionary containing the simulation data for each waveform.
-- `plot_data_polar(<file>)`: Imports frequency domain data in polar form. Returns a dictionary containing the magnitude and phase data for each waveform.
-- `plot_data_cartesian(<file>)`: Imports frequency domain data in cartesian form. Returns a dictionary containing the magnitude and phase data for each waveform. _During the import process, the data is converted into the polar form._
+- `LTSpice.plot_data(<file>)`: Imports time domain data. Returns a dictionary containing the simulation data for each waveform.
+- `LTSpice.plot_data_polar(<file>)`: Imports frequency domain data in polar form. Returns a dictionary containing the magnitude and phase data for each waveform.
+- `LTSpice.plot_data_cartesian(<file>)`: Imports frequency domain data in cartesian form. Returns a dictionary containing the magnitude and phase data for each waveform. _During the import process, the data is converted into the polar form._
 
 The waveform data is already merged and can be plotted directly after selecting the desired waveform:
 
 ```tex
 \begin{sagesilent}
-    simulation_data = LTSpice.plot_data("src/simulations/circuit.txt")
-    simulation_data_Vout = simulation_data["V(out)"]
+    my_simulation_data = LTSpice.plot_data("src/simulations/circuit.txt")
+    my_simulation_data_Vout = my_simulation_data["V(out)"]
 
-    simulation_plot = list_plot(
-        simulation_data_Vout,
+    my_simulation_plot = list_plot(
+        my_simulation_data_Vout,
         axes_labels=["Time in $\\unit{\\second}$", "$V_{out}$ in $\\unit{\\volt}$"],
         axes_labels_size=1,
         gridlines=True,
@@ -197,18 +197,18 @@ The waveform data is already merged and can be plotted directly after selecting 
 
 \begin{figure}
     \centering
-    \sageplot{simulation_plot}
+    \sageplot{my_simulation_plot}
     \caption{Output characteristic \textbf{$V_{out} = f(t)$} of a ltspice simulation}
 \end{figure}
 ```
 
 ```tex
 \begin{sagesilent}
-    simulation_data = LTSpice.plot_data_polar("src/simulations/bode.txt")
-    simulation_data_mag, simulation_data_pha = simulation_data["V(out)"]
+    my_simulation_data = LTSpice.plot_data_polar("src/simulations/bode.txt")
+    my_simulation_data_mag, my_simulation_data_pha = my_simulation_data["V(out)"]
 
-    simulation_plot_mag = list_plot(
-        simulation_data_mag,
+    my_simulation_plot_mag = list_plot(
+        my_simulation_data_mag,
         scale='semilogx',
         figsize=[5,2],
         axes_labels=["Frequency in $\\unit{\\hertz}$", "Magnitude in $\\unit{\\decibel}$"],
@@ -218,8 +218,8 @@ The waveform data is already merged and can be plotted directly after selecting 
         frame=True
     )
 
-    simulation_plot_pha = list_plot(
-        simulation_data_pha,
+    my_simulation_plot_pha = list_plot(
+        my_simulation_data_pha,
         scale='semilogx',
         figsize=[5,2],
         axes_labels=["Frequency in $\\unit{\\hertz}$", "Phase in $\\unit{\\degree}$"],
@@ -234,12 +234,12 @@ The waveform data is already merged and can be plotted directly after selecting 
     \centering
     \begin{subfigure}{\textwidth}
         \centering
-        \sageplot{simulation_plot_mag}
+        \sageplot{my_simulation_plot_mag}
     \end{subfigure}
     \quad
     \begin{subfigure}{\textwidth}
         \centering
-        \sageplot{simulation_plot_pha}
+        \sageplot{my_simulation_plot_pha}
     \end{subfigure}
     \caption{Magnitude and phase response of a ltspice simulation}
 \end{figure}
@@ -248,10 +248,10 @@ The waveform data is already merged and can be plotted directly after selecting 
 If you would like to use the simulation data for further analysis, please note that the data has been merged with `data = list(zip(x, y))` to allow direct plotting. To extract the x and y values back, use `x, y = list(zip(*data))`:
 
 ```python
-simulation_data = LTSpice.plot_data("src/simulations/circuit.txt")
-simulation_data_Vout = simulation_data["V(out)"]
+my_simulation_data = LTSpice.plot_data("src/simulations/circuit.txt")
+my_simulation_data_Vout = my_simulation_data["V(out)"]
 
-time, volts = list(zip(*simulation_data_Vout))
+time, volts = list(zip(*my_simulation_data_Vout))
 ```
 
 ## Measurement data analysis
@@ -284,15 +284,17 @@ The complete example would look like this:
 
 ```tex
 \begin{sagesilent}
-    measured_data = Measures(
+    my_measured_data = Measures(
         [
             "$R$ in $\\unit{\\ohm}$",
             "$V$ in $\\unit{\\volt}$", 
             "$I$ in $\\unit{\\milli\\ampere}$"
-        ], [
+        ],
+        [
             ['100', '3.5', '35'],
             ['...', '...', '...'],
-    ])
+        ]
+    )
 \end{sagesilent}
 ```
 
@@ -304,7 +306,7 @@ After you initialised your Measures object, just insert the property `Measures.t
 \begin{table}
     \centering
     \renewcommand{\arraystretch}{1.2}
-    \sage{measured_data.table}
+    \sage{my_measured_data.table}
 \end{table}
 ```
 
@@ -315,7 +317,7 @@ To ensure that the values in the table are printed uniformly, you can also round
 You can specify a single number for the `ndigits` parameter to round all columns to the same number:
 
 ```python
-measured_data = Measures(titles, values, 2)
+my_measured_data = Measures(titles, values, 2)
 ```
 
   | R      | V    | I     |
@@ -325,7 +327,7 @@ measured_data = Measures(titles, values, 2)
 Or you can specify a array of numbers to handle each column individually:
 
 ```python
-measured_data = Measures(titles, values, [0, 1, 2])
+my_measured_data = Measures(titles, values, [0, 1, 2])
 ```
 
   | R   | V   | I     |
@@ -338,7 +340,7 @@ To create a plot from your measurement data, use the `plot_data` function of you
 
 - `Measures.plot_data(<x_index>, <y_index>)`: Get the data for plotting from your measurement data. Use the parameters `x_index` and `y_index` to specify the columns from your data that you want to plot.
 
-As an example, we plot the voltage as a function of the resistance. We must determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index 0, the column with the voltages is in the second place and therefore has the index 1:
+As an example, we plot the voltage as a function of the resistance. We have to determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index 0, the column with the voltages is in the second place and therefore has the index 1:
 
 ```tex
 \begin{sagesilent}
@@ -346,8 +348,8 @@ As an example, we plot the voltage as a function of the resistance. We must dete
     index_U = 1
     index_I = 2
 
-    measured_data_plot = list_plot(
-        measured_data.plot_data(index_RL, index_Ua),
+    my_measured_data_plot = list_plot(
+        my_measured_data.plot_data(index_RL, index_Ua),
         figsize=[5,2],
         axes_labels=["$R$ in $\\unit{\\ohm}$", "$V$ in $\\unit{\\volt}$"],
         axes_labels_size=1
@@ -356,12 +358,46 @@ As an example, we plot the voltage as a function of the resistance. We must dete
 
 \begin{figure}[H]
     \centering
-    \sageplot{measured_data_plot}
+    \sageplot{my_measured_data_plot}
     \caption{Output characteristic \textbf{$V = f(R)$} with measured data}
 \end{figure}
 ```
 
 ### Smoothing
+
+To smooth your measurement data, use the `g1d_smooth` function of your Measures object. This function applies a Gaussian filter to your data and then performs spline interpolation to generate a smooth curve.
+
+- `Measures.g1d_smooth(<x_index>, <y_index>, <sigma>, <num>, <connect>)`: Smooth data using a Gaussian 1D filter and spline interpolation. Use the parameters `x_index` and `y_index` to specify the columns from your data that you want to plot. Control the smoothing with `sigma`. Set the number of points in the smoothed curve with `num`. Enable the `connect` parameter if you want to connect the smoothed curve to the original data points.
+
+The parameter `sigma` refers to the standard deviation of the Gaussian filter. A higher value of sigma results in a smoother curve, but potentially reducing the ability to capture small variations in the data. Conversely, a lower value of sigma results in less smoothing, but may preserve more of the small-scale features of the data. The optimal value of sigma depends on the data to be analysed and the desired degree of smoothing. The default value is 2.
+
+The `num` parameter specifies the number of data points to use in the smoothed output. It controls the number of points that will be used to create the smoothed curve. Increasing the num parameter will result in a smoother curve with more points, while decreasing the num parameter will result in a more jagged curve with fewer points. The default value for this parameter is 300.
+
+If the `connect` parameter is set to `True`, the smoothed data is connected to the first and last point of the original data to ensure that the smoothed data matches the original data at the beginning and end of the graph. This can be useful if the original data is very noisy or there are only a few data points. When set to `False` _(the default)_, the smoothed data passes only through the data points of the Gaussian filtering and interpolation.
+
+As an example, we can smooth and interpolate our data and plot it. Again, we have to determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index 0, the column with the voltages is in the second place and therefore has the index 1:
+
+```tex
+\begin{sagesilent}
+    index_R = 0
+    index_U = 1
+    index_I = 2
+
+    my_measured_data_smooth_plot += line(
+        my_measured_data.g1d_smooth(index_R, index_U, sigma=0.75, connect=True),
+        figsize=[5,2],
+        axes_labels=["$R$ in $\\unit{\\ohm}$", "$V$ in $\\unit{\\volt}$"],
+        axes_labels_size=1,
+        linestyle="--"
+    )
+\end{sagesilent}
+
+\begin{figure}[H]
+    \centering
+    \sageplot{my_measured_data_smooth_plot}
+    \caption{Output characteristic \textbf{$V = f(R)$} with interpolated data}
+\end{figure}
+```
 
 ## Transfer function analysis
 
