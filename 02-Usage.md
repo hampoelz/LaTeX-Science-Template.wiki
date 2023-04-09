@@ -67,6 +67,8 @@ There are several ways to execute sage code and print results or values of other
 
 - `\sage{<Sage code>}`: This command is similar to `\var`, but the output is not fine-tuned and the formatting of numbers is not configurable. This can lead to difficult readability, especially for numbers. Also make sure you always use math mode, so use dollar signs or a displayed math environment as appropriate.
 
+_Additional notes: The command `\var` tries to represent the result numerically if possible, unlike `\sage`. Other examples showing the differences between these two commands can be found in the test PDF [LaTeX-Science-Template.pdf](https://github.com/hampoelz/LaTeX-Science-Template/releases/download/build/LaTeX-Science-Template.pdf)._
+
 - `\sagestr{<Sage code>}`: This command is identical to `\sage`, but it does not format the output for the code you give it using LaTeX. It simply executes the Sage code and transfers the result to your document.
 
 **❗ Important:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document.
