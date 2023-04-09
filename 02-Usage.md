@@ -314,7 +314,7 @@ To ensure that the values in the table are printed uniformly, you can also round
 
 - `Measures(<titles>, <list of values>, <ndigits>)`: Initialise a Measures object and round/expand the values in the measures table to `ndigits` decimal places.
 
-You can specify a single number for the `ndigits` parameter to round all columns to the same number:
+You can specify a single number for the `ndigits` parameter to round all columns to the same number of decimal places:
 
 ```python
 my_measured_data = Measures(titles, values, 2)
