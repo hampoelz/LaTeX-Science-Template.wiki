@@ -11,9 +11,9 @@
 * [Preconfigured functions](#preconfigured-functions)
   * [Import LTSpice simulations](#import-ltspice-simulations)
   * [Measurement data analysis](#measurement-data-analysis)
-    * Tabulating
-    * Plotting
-    * Smoothing
+    * [Tabulating](#tabulating)
+    * [Plotting](#plotting)
+    * [Smoothing](#smoothing)
   * [Transfer function analysis](#transfer-function-analysis)
     * Bode diagram
     * Step response
@@ -255,6 +255,88 @@ time, volts = list(zip(*simulation_data_Vout))
 ```
 
 ## Measurement data analysis
+
+For easy processing of measurement data, the template provides the `Measures` class:
+
+- `Measures(<titles>, <list of values>)`: Initialise a Measures object with your column titles of the measured values and their values. With this object you can later create a measurement table and plot and/or smooth the data.
+
+The `titles` parameter should be a list of strings describing each column of data. For example, if your data consists of three columns representing resistance, voltage and current respectively, you would specify the following titles:
+
+```python
+titles = [
+    "$R$ in $\\unit{\\ohm}$",
+    "$V$ in $\\unit{\\volt}$", 
+    "$I$ in $\\unit{\\milli\\ampere}$"
+]
+```
+
+The `values` parameter should be a list of lists, with each sub-list representing a row of measurement data. Each row should contain the corresponding values specified in the title parameter. To continue the example above, let's assume that our resistance at the first measuring point is 100Ω, the voltage is 3.5V and the current is 35mA, then you would provide the following values:
+
+```python
+values = [
+    # [R, V, I],
+    ['100', '3.5', '35'],
+    ['...', '...', '...'],
+]
+```
+
+The complete example would look like this:
+
+```tex
+\begin{sagesilent}
+    measured_data = Measures(
+        [
+            "$R$ in $\\unit{\\ohm}$",
+            "$V$ in $\\unit{\\volt}$", 
+            "$I$ in $\\unit{\\milli\\ampere}$"
+        ], [
+            ['100', '3.5', '35'],
+            ['...', '...', '...'],
+    ])
+\end{sagesilent}
+```
+
+### Tabulating
+
+After you initialised your Measures object, just insert the property `table` of your Measures object with `\var` or `\sage` at the desired position in your document:
+
+```tex
+\begin{table}
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \sage{measured_data.table}
+\end{table}
+```
+
+To ensure that the values in the table are printed uniformly, you can also round/expand them to a specific decimal place. To do this, you can specify the optional parameter `ndigits` when creating your Measures object:
+
+- `Measures(<titles>, <list of values>, <ndigits>)`: Initialise a Measures object and round/expand the values in the Measures table to `ndigits` decimal places.
+
+You can specify a single number for the `ndigits` parameter to round all columns to the same number:
+
+```python
+measured_data = Measures(titles, values, 2)
+```
+
+  | R      | V    | I     |
+  |:------:|:----:|:-----:|
+  | 100.00 | 3.50 | 35.00 |
+
+Or you can specify a array of numbers to handle each column individually:
+
+```python
+measured_data = Measures(titles, values, [0, 1, 2])
+```
+
+  | R   | V   | I     |
+  |:---:|:---:|:-----:|
+  | 100 | 3.5 | 35.00 |
+
+### Plotting
+
+
+
+### Smoothing
 
 ## Transfer function analysis
 
