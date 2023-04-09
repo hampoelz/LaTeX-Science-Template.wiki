@@ -324,7 +324,7 @@ my_measured_data = Measures(titles, values, 2)
   |:------:|:----:|:-----:|
   | 100.00 | 3.50 | 35.00 |
 
-Or you can specify a array of numbers to handle each column individually:
+Or you can specify a array of numbers to handle each column individually. The array must contain as many values as columns were specified in the `titles` and `values` parameter of your Measures object. In the example above we have defined 3 columns _(R, V and I)_, therefore the array for the `ndigits` parameter have to contain 3 values:
 
 ```python
 my_measured_data = Measures(titles, values, [0, 2, 1])
