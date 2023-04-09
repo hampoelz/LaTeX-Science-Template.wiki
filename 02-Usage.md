@@ -298,7 +298,7 @@ The complete example would look like this:
 
 ### Tabulating
 
-After you initialised your Measures object, just insert the property `table` of your Measures object with `\var` or `\sage` at the desired position in your document:
+After you initialised your Measures object, just insert the property `Measures.table` of your Measures object with `\var` or `\sage` at the desired position in your document:
 
 ```tex
 \begin{table}
@@ -334,7 +334,32 @@ measured_data = Measures(titles, values, [0, 1, 2])
 
 ### Plotting
 
+To create a plot from your measurement data, use the `plot_data` function of your Measures object. 
 
+- `Measures.plot_data(<x_index>, <y_index>)`: Get the data for plotting from your measurement data. Use the parameters `x_index` and `y_index` to specify the columns from your data that you want to plot.
+
+As an example, we plot the voltage as a function of the resistance. We must determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index 0, the column with the voltages is in the second place and therefore has the index 1:
+
+```tex
+\begin{sagesilent}
+    index_R = 0
+    index_U = 1
+    index_I = 2
+
+    measured_data_plot = list_plot(
+        measured_data.plot_data(index_RL, index_Ua),
+        figsize=[5,2],
+        axes_labels=["$R$ in $\\unit{\\ohm}$", "$V$ in $\\unit{\\volt}$"],
+        axes_labels_size=1
+    )
+\end{sagesilent}
+
+\begin{figure}[H]
+    \centering
+    \sageplot{measured_data_plot}
+    \caption{Output characteristic \textbf{$V = f(R)$} with measured data}
+\end{figure}
+```
 
 ### Smoothing
 
