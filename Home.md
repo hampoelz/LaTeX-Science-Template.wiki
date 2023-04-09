@@ -22,7 +22,7 @@
 - Import simulations from LTSpice for further analysis, visualization or calculation
 - Analyze your measurement data by automatically creating tables from it and visualize and/or smooth this data directly.
 - Analyze transfer functions and visualize results with Bode diagrams, step responses, and group delays
-- Print numbers beautified in the document, making them easier to read and interpret
+- Print and format numbers, objects and variables beautified in the document, making them easier to read and interpret
 
 **Easy Updates**
 - Keep your documents up to date with the template
