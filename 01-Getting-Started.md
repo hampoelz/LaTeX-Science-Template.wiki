@@ -30,7 +30,7 @@ Name the folder of document files directly by replacing `LaTeXDocument` at the b
 
 > _Troubleshooting:_
 > - _Installation gets stuck on a Texlive package: Try to press <kbd>Enter</kbd>_
-> - _Document Compilation is not possible after successful installation: Try to restart VS Code._
+> - _Building the document is not possible after successful installation: Try to restart VS Code._
 
 _See [Usage](https://github.com/hampoelz/LaTeX-Science-Template/wiki/02-Usage) section to learn more about how to use the template._
 
