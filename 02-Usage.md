@@ -327,12 +327,16 @@ my_measured_data = Measures(titles, values, 2)
 Or you can specify a array of numbers to handle each column individually:
 
 ```python
-my_measured_data = Measures(titles, values, [0, 1, 2])
+my_measured_data = Measures(titles, values, [0, 2, 1])
 ```
 
-  | R   | V   | I     |
-  |:---:|:---:|:-----:|
-  | 100 | 3.5 | 35.00 |
+  | R   | V    | I    |
+  |:---:|:----:|:----:|
+  | 100 | 3.50 | 35.0 |
+
+With some pseudo data, the table would look something like this:
+
+![image](https://user-images.githubusercontent.com/28979769/230795261-e3d1ec97-add1-459a-91d8-a89d616227ec.png)
 
 ### Plotting
 
@@ -363,7 +367,7 @@ As an example, we plot the voltage as a function of the resistance. We have to d
 \end{figure}
 ```
 
-With some pseudo data, the plot would look something like this:
+Using the pseudo data from the table, the plot would look something like this:
 
 ![image](https://user-images.githubusercontent.com/28979769/230794907-b1447225-22f4-4a51-929a-9e05cfed2c9e.png)
 
