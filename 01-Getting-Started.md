@@ -79,6 +79,7 @@ _See [Usage](https://github.com/hampoelz/LaTeX-Science-Template/wiki/02-Usage) s
 **Required software**:
 
 - [git](https://git-scm.com/) _≥ v2.22_
+- [perl](https://www.perl.org/)
 - [vs-code](https://code.visualstudio.com/)
 - [sagemath](https://www.sagemath.org/) _≥ v9.2_
 - [sagetex](https://github.com/sagemath/sagetex)
