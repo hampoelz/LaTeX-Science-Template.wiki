@@ -363,6 +363,10 @@ As an example, we plot the voltage as a function of the resistance. We have to d
 \end{figure}
 ```
 
+With some pseudo data, the plot would look something like this:
+
+![image](https://user-images.githubusercontent.com/28979769/230794907-b1447225-22f4-4a51-929a-9e05cfed2c9e.png)
+
 ### Smoothing
 
 To smooth your measurement data, use the `g1d_smooth` function of your Measures object. This function applies a Gaussian filter to your data and then performs spline interpolation to generate a smooth curve.
@@ -398,6 +402,10 @@ As an example, we can smooth and interpolate our data and plot it. Again, we hav
     \caption{Output characteristic \textbf{$V = f(R)$} with interpolated data}
 \end{figure}
 ```
+
+By smoothing the pseudo data and overlaying it with the original points, the graph would look something like this:
+
+![image](https://user-images.githubusercontent.com/28979769/230795029-57e8bec4-06f4-4066-a033-987774abc2f8.png)
 
 ## Transfer function analysis
 
