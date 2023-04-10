@@ -19,8 +19,8 @@
     * [Group delay](#group-delay)
     * [Step response](#step-response)
 * [Preconfigured commands](#preconfigured-commands)
+  * [Print/Format numbers, objects and variables](#printformat-numbers-objects-and-variables)
   * Include SVGs
-  * Print/Format numbers, objects and variables
 * [Recommended and preconfigured packages](#recommended-and-preconfigured-packages)
   * Print numbers _(siunitx)_
   * Draw circuits _(circuitikz)_
@@ -605,9 +605,9 @@ time, amp = list(zip(*my_step_response_data))
 
 To simplify common scenarios, the template contains some preconfigured LaTeX commands:
 
-## Include SVGs
-
 ## Print/Format numbers, objects and variables
+
+## Include SVGs
 
 # Recommended and preconfigured packages
 
