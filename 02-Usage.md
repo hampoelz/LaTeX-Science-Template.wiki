@@ -21,7 +21,7 @@
 * [Preconfigured commands](#preconfigured-commands)
   * Include SVGs
   * Print/Format numbers, objects and variables
-* [Recommended and preconfigured packages](recommended-and-preconfigured-packages)
+* [Recommended and preconfigured packages](#recommended-and-preconfigured-packages)
   * Draw circuits _(circuitikz)_
   * Print numbers _(siunitx)_
 
