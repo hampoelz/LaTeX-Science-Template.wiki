@@ -344,7 +344,7 @@ To create a plot from your measurement data, use the `plot_data` function of you
 
 - `Measures.plot_data(<x_index>, <y_index>)`: Get the data for plotting from your measurement data. Use the parameters `x_index` and `y_index` to specify the columns from your data that you want to plot.
 
-As an example, we plot the voltage as a function of the resistance. We have to determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index 0, the column with the voltages is in the second place and therefore has the index 1:
+As an example, we plot the voltage as a function of the resistance. We have to determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index $0$, the column with the voltages is in the second place and therefore has the index $1$:
 
 ```tex
 \begin{sagesilent}
@@ -377,13 +377,13 @@ To smooth your measurement data, use the `g1d_smooth` function of your Measures 
 
 - `Measures.g1d_smooth(<x_index>, <y_index>, <sigma>, <num>, <connect>)`: Smooth data using a Gaussian 1D filter and spline interpolation. Use the parameters `x_index` and `y_index` to specify the columns from your data that you want to plot. Control the smoothing with `sigma`. Set the number of points in the smoothed curve with `num`. Enable the `connect` parameter if you want to connect the smoothed curve to the original data points.
 
-The parameter `sigma` refers to the standard deviation of the Gaussian filter. A higher value of sigma results in a smoother curve, but potentially reducing the ability to capture small variations in the data. Conversely, a lower value of sigma results in less smoothing, but may preserve more of the small-scale features of the data. The optimal value of sigma depends on the data to be analysed and the desired degree of smoothing. The default value is 2.
+The parameter `sigma` refers to the standard deviation of the Gaussian filter. A higher value of sigma results in a smoother curve, but potentially reducing the ability to capture small variations in the data. Conversely, a lower value of sigma results in less smoothing, but may preserve more of the small-scale features of the data. The optimal value of sigma depends on the data to be analysed and the desired degree of smoothing. The default value is $2$.
 
-The `num` parameter specifies the number of data points to use in the smoothed output. It controls the number of points that will be used to create the smoothed curve. Increasing the num parameter will result in a smoother curve with more points, while decreasing the num parameter will result in a more jagged curve with fewer points. The default value for this parameter is 300.
+The `num` parameter specifies the number of data points to use in the smoothed output. It controls the number of points that will be used to create the smoothed curve. Increasing the num parameter will result in a smoother curve with more points, while decreasing the num parameter will result in a more jagged curve with fewer points. The default value for this parameter is $300$.
 
-If the `connect` parameter is set to `True`, the smoothed data is connected to the first and last point of the original data to ensure that the smoothed data matches the original data at the beginning and end of the graph. This can be useful if the original data is very noisy or there are only a few data points. When set to `False` _(the default)_, the smoothed data passes only through the data points of the Gaussian filtering and interpolation.
+If the `connect` parameter is set to $True$, the smoothed data is connected to the first and last point of the original data to ensure that the smoothed data matches the original data at the beginning and end of the graph. This can be useful if the original data is very noisy or there are only a few data points. When set to $False$ _(the default)_, the smoothed data passes only through the data points of the Gaussian filtering and interpolation.
 
-As an example, we can smooth and interpolate our data and plot it. Again, we have to determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index 0, the column with the voltages is in the second place and therefore has the index 1:
+As an example, we can smooth and interpolate our data and plot it. Again, we have to determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index $0$, the column with the voltages is in the second place and therefore has the index $1$:
 
 ```tex
 \begin{sagesilent}
