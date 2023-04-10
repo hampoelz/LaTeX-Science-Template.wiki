@@ -22,8 +22,8 @@
   * Include SVGs
   * Print/Format numbers, objects and variables
 * [Recommended and preconfigured packages](#recommended-and-preconfigured-packages)
-  * Draw circuits _(circuitikz)_
   * Print numbers _(siunitx)_
+  * Draw circuits _(circuitikz)_
 
 # Basics
 
