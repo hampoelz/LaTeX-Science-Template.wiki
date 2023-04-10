@@ -245,7 +245,7 @@ The waveform data is already merged and can be plotted directly after selecting 
 \end{figure}
 ```
 
-If you would like to use the simulation data for further analysis, please note that the data has been merged with `data = list(zip(x, y))` to allow direct plotting. To extract the x and y values back, use `x, y = list(zip(*data))`:
+If you would like to use the simulation data for further analysis, please note that the data has been merged with `data = list(zip(x, y))` to allow direct plotting. To extract the $x$ and $y$ values back, use `x, y = list(zip(*data))`:
 
 ```python
 my_simulation_data = LTSpice.plot_data("src/simulations/circuit.txt")
@@ -270,7 +270,7 @@ titles = [
 ]
 ```
 
-The `values` parameter should be a list of lists, with each sub-list representing a row of measurement data. Each row should contain the corresponding values specified in the title parameter. To continue the example above, let's assume that our resistance at the first measuring point is 100Ω, the voltage is 3.5V and the current is 35mA, then you would provide the following values:
+The `values` parameter should be a list of lists, with each sub-list representing a row of measurement data. Each row should contain the corresponding values specified in the title parameter. To continue the example above, let's assume that our resistance at the first measuring point is $100\Omega$, the voltage is $3.5V$ and the current is $35mA$, then you would provide the following values:
 
 ```python
 values = [
@@ -320,9 +320,9 @@ You can specify a single number for the `ndigits` parameter to round all columns
 my_measured_data = Measures(titles, values, 2)
 ```
 
-  | R      | V    | I     |
-  |:------:|:----:|:-----:|
-  | 100.00 | 3.50 | 35.00 |
+  | $R$      | $V$    | $I$     |
+  |:--------:|:------:|:-------:|
+  | $100.00$ | $3.50$ | $35.00$ |
 
 Or you can specify a array of numbers to handle each column individually. The array must contain as many values as columns were specified in the `titles` and `values` parameter of your Measures object. In the example above we have defined 3 columns _(R, V and I)_, therefore the array for the `ndigits` parameter have to contain 3 values:
 
@@ -330,9 +330,9 @@ Or you can specify a array of numbers to handle each column individually. The ar
 my_measured_data = Measures(titles, values, [0, 2, 1])
 ```
 
-  | R   | V    | I    |
-  |:---:|:----:|:----:|
-  | 100 | 3.50 | 35.0 |
+  | $R$   | $V$    | $I$    |
+  |:-----:|:------:|:------:|
+  | $100$ | $3.50$ | $35.0$ |
 
 With some pseudo data, the table would look something like this:
 
@@ -412,6 +412,14 @@ By smoothing the pseudo data and overlaying it with the original points, the gra
 ![image](https://user-images.githubusercontent.com/28979769/230795029-57e8bec4-06f4-4066-a033-987774abc2f8.png)
 
 ## Transfer function analysis
+
+The transfer function is a mathematical tool used to analyze linear systems in electrical engineering. It measures the ratio of output-to-input in the frequency domain and provides useful insight into the behavior of a system. The analysis includes Bode plot, step response and group delay construction.
+
+For easy analysis of transfer functions, the template provides the `TransferFunction` class:
+
+- `TransferFunction(<expr>, <freq_start>, <freq_stop>, <freq_steps>)`: Represents a linear time-invariant system for analysis. Use the `expr` parameter to specify the expression of your transfer function _(in terms of the Laplace variable `s`)_. A valid Sage expression is required. Using the parameters `freq_start`, `freq_stop` and `freq_steps` you set the start and stop frequency of your analysis in Hz as well as the number of frequency steps in between.
+
+As a reminder: $j \omega$ is expressed as Laplace variable $s$ due to the Laplace transformation. Where $j$ is the imaginary unit and $\omega$ is the frequency in radians per second ($\omega = 2 \pi f$). 
 
 # Todo
 
