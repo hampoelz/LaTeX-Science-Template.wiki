@@ -85,7 +85,7 @@ and it will produce:
 
 ![image](https://user-images.githubusercontent.com/28979769/230738735-d3f83a94-1041-4ff6-8649-22ba25e56a15.png)
 
-> **Note:** Since LaTeX will do macro expansion on whatever you give to `\var`, `\sage` or `\sagestr`, you can mix LaTeX variables and Sage variables! If you have defined the Sage variable `foo` to be `12` _(using, say, the sageblock environment)_, then you can do something like this:
+> **Note:** Since LaTeX will do macro expansion on whatever you give to `\var`, `\sage` or `\sagestr`, you can mix LaTeX variables and Sage variables! If you have defined the Sage variable `foo` to be $12$ _(using, say, the sageblock environment)_, then you can do something like this:
 >
 > ```tex
 > The prime factorization of the current page number plus foo is \var{factor(foo + \thepage)}.
