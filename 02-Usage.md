@@ -136,7 +136,7 @@ To help you get started with plotting, here is a useful overview: [doc.sagemath.
 
 **❗ Important:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document.
 
-> You need only worry about the logical/mathematical structure of your document ("I need a plot of the sine curve over the interval [0, 2π] here"), while SageTeX takes care of the gritty details of producing the file and sourcing it into your document.
+> You need only worry about the logical/mathematical structure of your document ("I need a plot of the sine curve over the interval $[0, 2\pi]$ here"), while SageTeX takes care of the gritty details of producing the file and sourcing it into your document.
 
 You can insert a plot of a sine curve by writing this:
 
@@ -324,7 +324,7 @@ my_measured_data = Measures(titles, values, 2)
   |:--------:|:------:|:-------:|
   | $100.00$ | $3.50$ | $35.00$ |
 
-Or you can specify a array of numbers to handle each column individually. The array must contain as many values as columns were specified in the `titles` and `values` parameter of your Measures object. In the example above we have defined 3 columns _(R, V and I)_, therefore the array for the `ndigits` parameter have to contain 3 values:
+Or you can specify a array of numbers to handle each column individually. The array must contain as many values as columns were specified in the `titles` and `values` parameter of your Measures object. In the example above we have defined 3 columns ($R$, $V$ and $I$), therefore the array for the `ndigits` parameter have to contain 3 values:
 
 ```python
 my_measured_data = Measures(titles, values, [0, 2, 1])
@@ -417,7 +417,7 @@ The transfer function is a mathematical tool used to analyze linear systems in e
 
 For easy analysis of transfer functions, the template provides the `TransferFunction` class:
 
-- `TransferFunction(<expr>, <freq_start>, <freq_stop>, <freq_steps>)`: Represents a linear time-invariant system for analysis. Use the `expr` parameter to specify the expression of your transfer function _(in terms of the Laplace variable `s`)_. A valid Sage expression is required. Using the parameters `freq_start`, `freq_stop` and `freq_steps` you set the start and stop frequency of your analysis in Hz as well as the number of frequency steps in between.
+- `TransferFunction(<expr>, <freq_start>, <freq_stop>, <freq_steps>)`: Represents a linear time-invariant system for analysis. Use the `expr` parameter to specify the expression of your transfer function _(in terms of the Laplace variable $s$)_. A valid Sage expression is required. Using the parameters `freq_start`, `freq_stop` and `freq_steps` you set the start and stop frequency of your analysis in Hz as well as the number of frequency steps in between.
 
 As a reminder: $j \omega$ is expressed as Laplace variable $s$ due to the Laplace transformation. Where $j$ is the imaginary unit and $\omega$ is the frequency in radians per second ($\omega = 2 \pi f$). 
 
