@@ -15,9 +15,9 @@
     * [Plotting](#plotting)
     * [Smoothing](#smoothing)
   * [Transfer function analysis](#transfer-function-analysis)
-    * Bode diagram
-    * Step response
-    * Group delay
+    * [Bode plot](#bode-plot)
+    * [Step response](#step-response)
+    * [Group delay](#group-delay)
 * Preconfigured commands
   * Include SVGs
   * Print/Format numbers, objects and variables
@@ -317,7 +317,7 @@ To ensure that the values in the table are printed uniformly, you can also round
 You can specify a single number for the `ndigits` parameter to round all columns to the same number of decimal places:
 
 ```python
-my_measured_data = Measures(titles, values, 2)
+my_measured_data = Measures(titles, values, ndigits=2)
 ```
 
   | $R$      | $V$    | $I$     |
@@ -327,7 +327,7 @@ my_measured_data = Measures(titles, values, 2)
 Or you can specify a array of numbers to handle each column individually. The array must contain as many values as columns were specified in the `titles` and `values` parameter of your Measures object. In the example above we have defined 3 columns ($R$, $V$ and $I$), therefore the array for the `ndigits` parameter have to contain 3 values:
 
 ```python
-my_measured_data = Measures(titles, values, [0, 2, 1])
+my_measured_data = Measures(titles, values, ndigits=[0, 2, 1])
 ```
 
   | $R$   | $V$    | $I$    |
@@ -417,9 +417,36 @@ The transfer function is a mathematical tool used to analyze linear systems in e
 
 For easy analysis of transfer functions, the template provides the `TransferFunction` class:
 
-- `TransferFunction(<expr>, <freq_start>, <freq_stop>, <freq_steps>)`: Represents a linear time-invariant system for analysis. Use the `expr` parameter to specify the expression of your transfer function _(in terms of the Laplace variable $s$)_. A valid Sage expression is required. Using the parameters `freq_start`, `freq_stop` and `freq_steps` you set the start and stop frequency of your analysis in Hz as well as the number of frequency steps in between.
+- `TransferFunction(<expr>, <freq_start>, <freq_stop>, <freq_steps>)`: Represents a linear time-invariant system for analysis. Use the `expr` parameter to specify the expression of your transfer function _(in terms of the Laplace variable $s$)_. A valid Sage expression is required. Using the parameters `freq_start`, `freq_stop` and `freq_steps` you set the start and stop frequency of your analysis in Hz as the number of steps in which the intermediate frequency is increased.
 
 As a reminder: $j \omega$ is expressed as Laplace variable $s$ due to the Laplace transformation. Where $j$ is the imaginary unit and $\omega$ is the frequency in radians per second ($\omega = 2 \pi f$). 
+
+As an example, we create a TransferFunction object of a simple RL high-pass filter using the following transfer function:
+
+$$
+F_{(jw)} = \frac{v_{out}}{v_{in}} = \frac{jwL}{jwL+R} = \underbrace{\frac{sL}{sL+R}}_{\textrm{use this as expr}}
+$$
+
+For the resistor, for example, choose $100\Omega$ and for the coil $530mH$. Furthermore, the filter should be analyzed in a frequency range from $1Hz$ _(`freq_start`)_ to $10kHz$ _(`freq_stop`)_, in $1Hz$ steps _(`freq_steps`)_. This results in the following code:
+
+```tex
+\begin{sagesilent}
+    s = var('s')
+    R = 100
+    L = 0.530
+
+    expr = (s*L)/(R+s*L)
+    
+
+    my_filter = TransferFunction(expr, freq_start=1, freq_stop=10000, freq_steps=1)
+\end{sagesilent}
+```
+
+### Bode plot
+
+### Step response
+
+### Group delay
 
 # Todo
 
