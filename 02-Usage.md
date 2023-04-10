@@ -16,8 +16,8 @@
     * [Smoothing](#smoothing)
   * [Transfer function analysis](#transfer-function-analysis)
     * [Bode plot](#bode-plot)
-    * [Step response](#step-response)
     * [Group delay](#group-delay)
+    * [Step response](#step-response)
 * Preconfigured commands
   * Include SVGs
   * Print/Format numbers, objects and variables
@@ -275,8 +275,8 @@ The `values` parameter should be a list of lists, with each sub-list representin
 ```python
 values = [
     # [R, V, I],
-    ['100', '3.5', '35'],
-    ['...', '...', '...'],
+    [100, 3.5, 35],
+    [..., ..., ...],
 ]
 ```
 
@@ -291,8 +291,8 @@ The complete example would look like this:
             "$I$ in $\\unit{\\milli\\ampere}$"
         ],
         [
-            ['100', '3.5', '35'],
-            ['...', '...', '...'],
+            [100, 3.5, 35],
+            [..., ..., ...],
         ]
     )
 \end{sagesilent}
@@ -300,7 +300,7 @@ The complete example would look like this:
 
 ### Tabulating
 
-After you initialised your Measures object, just insert the property `Measures.table` of your Measures object with `\var` or `\sage` at the desired position in your document:
+After you initialised your Measures object, just insert the property `Measures.table` of your Measures object with `\var` or `\sage` at the desired position in your document: _(The Measures object used is the one from the previous example)_
 
 ```tex
 \begin{table}
@@ -344,7 +344,7 @@ To create a plot from your measurement data, use the `plot_data` function of you
 
 - `Measures.plot_data(<x_index>, <y_index>)`: Get the data for plotting from your measurement data. Use the parameters `x_index` and `y_index` to specify the columns from your data that you want to plot.
 
-As an example, we plot the voltage as a function of the resistance. We have to determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index $0$, the column with the voltages is in the second place and therefore has the index $1$:
+As an example, we plot the voltage as a function of the resistance. We have to determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index $0$, the column with the voltages is in the second place and therefore has the index $1$: _(The Measures object used is the one from the previous example)_
 
 ```tex
 \begin{sagesilent}
@@ -383,7 +383,7 @@ The `num` parameter specifies the number of data points to use in the smoothed o
 
 If the `connect` parameter is set to $True$, the smoothed data is connected to the first and last point of the original data to ensure that the smoothed data matches the original data at the beginning and end of the graph. This can be useful if the original data is very noisy or there are only a few data points. When set to $False$ _(the default)_, the smoothed data passes only through the data points of the Gaussian filtering and interpolation.
 
-As an example, we can smooth and interpolate our data and plot it. Again, we have to determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index $0$, the column with the voltages is in the second place and therefore has the index $1$:
+As an example, we can smooth and interpolate our data and plot it. Again, we have to determine the indexes of the required columns. In our case, the resistance is in the first column and therefore has the index $0$, the column with the voltages is in the second place and therefore has the index $1$: _(The Measures object used is the one from the previous example)_
 
 ```tex
 \begin{sagesilent}
@@ -391,7 +391,7 @@ As an example, we can smooth and interpolate our data and plot it. Again, we hav
     index_U = 1
     index_I = 2
 
-    my_measured_data_smooth_plot += line(
+    my_measured_data_smooth_plot = line(
         my_measured_data.g1d_smooth(index_R, index_U, sigma=0.75, connect=True),
         figsize=[5.5,2],
         axes_labels=["$R$ in $\\unit{\\ohm}$", "$V$ in $\\unit{\\volt}$"],
@@ -413,11 +413,11 @@ By smoothing the pseudo data and overlaying it with the original points, the gra
 
 ## Transfer function analysis
 
-The transfer function is a mathematical tool used to analyze linear systems in electrical engineering. It measures the ratio of output-to-input in the frequency domain and provides useful insight into the behavior of a system. The analysis includes Bode plot, step response and group delay construction.
+The transfer function is a mathematical tool used to analyze linear systems in electrical engineering. It measures the ratio of output-to-input in the frequency domain and provides useful insight into the behavior of a system. The analysis includes bode plot, step response and group delay construction.
 
 For easy analysis of transfer functions, the template provides the `TransferFunction` class:
 
-- `TransferFunction(<expr>, <freq_start>, <freq_stop>, <freq_steps>)`: Represents a linear time-invariant system for analysis. Use the `expr` parameter to specify the expression of your transfer function _(in terms of the Laplace variable $s$)_. A valid Sage expression is required. Using the parameters `freq_start`, `freq_stop` and `freq_steps` you set the start and stop frequency of your analysis in Hz as the number of steps in which the intermediate frequency is increased.
+- `TransferFunction(<expr>, <freq_start>, <freq_stop>, <freq_steps>)`: Represents a linear time-invariant system _(lti)_ for analysis. Use the `expr` parameter to specify the expression of your transfer function _(in terms of the Laplace variable $s$)_. A valid Sage expression is required. Using the parameters `freq_start`, `freq_stop` and `freq_steps` you set the start and stop frequency of your analysis in Hz as the number of steps in which the intermediate frequency is increased.
 
 As a reminder: $j \omega$ is expressed as Laplace variable $s$ due to the Laplace transformation. Where $j$ is the imaginary unit and $\omega$ is the frequency in radians per second ($\omega = 2 \pi f$). 
 
@@ -444,9 +444,162 @@ For the resistor, for example, choose $100\Omega$ and for the coil $530mH$. Furt
 
 ### Bode plot
 
-### Step response
+The bode plot displays the transfer function in the frequency domain as two plots: one for magnitude and one for phase, with magnitude in decibels and phase in degrees. The template provides functions to generate data for a bode plot analysis from your TransferFunction object. You can obtain the data for frequency domain in hertz or in radians per second.
+
+- `TransferFunction.plot_data_freq_mag_bode()`: Returns the magnitude data of the transfer function, where the frequency is in hertz and the magnitude is in decibels.
+
+- `TransferFunction.plot_data_freq_pha_bode()`: Returns the phase data of the transfer function, where the frequency is in hertz and the phase is in degrees.
+
+- `TransferFunction.plot_data_omeg_mag_bode()`: This command is like `plot_data_freq_mag_bode()`, but instead of the frequency in hertz the angular frequency in radians per second is used.
+
+- `TransferFunction.plot_data_omeg_pha_bode()`: This command is like `plot_data_freq_pha_bode()`, but instead of the frequency in hertz the angular frequency in radians per second is used.
+
+The data is already merged and can be plotted directly: _(The transfer function object used is the one from the previous example)_
+
+```tex
+\begin{sagesilent}
+    my_bode_plot_mag = list_plot(
+        my_filter.plot_data_freq_mag_bode(),
+        scale='semilogx',
+        figsize=[5.5,2],
+        axes_labels=["Frequency in $\\unit{\\hertz}$", "Magnitude in $\\unit{\\decibel}$"],
+        axes_labels_size=1,
+        gridlines=True,
+        plotjoined=True,
+        frame=True
+    )
+
+    my_bode_plot_pha = list_plot(
+        my_filter.plot_data_freq_pha_bode(),
+        scale='semilogx',
+        figsize=[5.5,2],
+        axes_labels=["Frequency in $\\unit{\\hertz}$", "Phase in $\\unit{\\degree}$"],
+        axes_labels_size=1,
+        gridlines=True,
+        plotjoined=True,
+        frame=True
+    )
+\end{sagesilent}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{\textwidth}
+        \centering
+        \sageplot{my_bode_plot_mag}
+    \end{subfigure}
+    \quad
+    \begin{subfigure}{\textwidth}
+        \centering
+        \sageplot{my_bode_plot_pha}
+    \end{subfigure}
+    \caption{Magnitude and phase response of a RL high-pass filter}
+\end{figure}
+```
+
+This example would result in the following bode plot:
+
+![image](https://user-images.githubusercontent.com/28979769/230894142-c98ecf27-c088-47a3-a2f2-60e16cd36af7.png)
+
+If you would like to use the data for further analysis, please note that the data has been merged with `data = list(zip(x, y))` to allow direct plotting. To extract the $x$ and $y$ values back, use `x, y = list(zip(*data))`:
+
+```python
+my_bode_data_mag = my_filter.plot_data_freq_mag_bode()
+
+freq, mag = list(zip(*my_bode_data_mag))
+```
 
 ### Group delay
+
+The group delay is the time delay experienced by the various frequency components of the input signal. It provides information about the distortion of the signal due to the system. The template provides functions to generate data for a group delay analysis from your TransferFunction object. You can obtain the data for frequency domain in hertz or in radians per second. 
+
+- `TransferFunction.get_group_delay(<w>)`: Calculates the group delay of the transfer function at the given angular frequency `w`.
+
+- `TransferFunction.plot_data_freq_gd(<f_start>, <f_stop>)`: Returns the group delay data of the transfer function, where the frequency is in hertz and the group delay in seconds. By default, the frequency range of your TransferFunction object is used. However, you can manually specify a range using the `f_start` and `f_stop` parameters.
+
+- `TransferFunction.plot_data_omeg_gd(<w_start>, <w_stop>)`: This command is like `plot_data_freq_gd()`, but instead of the frequency in hertz the angular frequency in radians per second is used.
+
+The data is already merged and can be plotted directly: _(The transfer function object used is the one from the previous example)_
+
+```tex
+\begin{sagesilent}
+    my_group_delay_plot = list_plot(
+        my_filter.plot_data_freq_gd(f_stop=1500),
+        figsize=[5.5,2],
+        axes_labels=["Frequency in $\\unit{\\hertz}$", "Time in $\\unit{\\second}$"],
+        axes_labels_size=1,
+        gridlines=True,
+        plotjoined=True,
+        frame=True
+    )
+\end{sagesilent}
+
+\begin{figure}[H]
+    \centering
+    \sageplot{my_group_delay_plot}
+    \caption{Group delay of a RL high-pass}
+\end{figure}
+```
+
+This example would result in the following group delay plot:
+
+![image](https://user-images.githubusercontent.com/28979769/230916438-de4115e7-14cf-4e40-b1b5-088197c57113.png)
+
+If you would like to use the data for further analysis, please note that the data has been merged with `data = list(zip(x, y))` to allow direct plotting. To extract the $x$ and $y$ values back, use `x, y = list(zip(*data))`:
+
+```python
+my_group_delay_data = my_filter.plot_data_freq_gd()
+
+freq, time = list(zip(*my_group_delay_data))
+```
+
+To calculate the group delay at a frequency of $100Hz$, you can use the following code:
+
+```python
+f = 100
+w = 2*pi*f
+
+my_group_delay_f100 = my_filter.get_group_delay(w) # returns 7.957*10^−4
+```
+
+### Step response
+
+The step response is the output of the system if the input is a step function. It provides information about the transient response of the system. The template provides a function to generate data for a step response analysis from your TransferFunction object:
+
+- `TransferFunction.plot_data_step()`: Returns the step response data of the transfer function, with time in seconds and the output of the system at that time.
+
+The data is already merged and can be plotted directly: _(The transfer function object used is the one from the previous example)_
+
+```tex
+\begin{sagesilent}
+    my_step_response_plot = list_plot(
+        my_filter.plot_data_step(),
+        figsize=[5.5,2],
+        axes_labels=["Time in $\\unit{\\second}$", "Amplitude"],
+        axes_labels_size=1,
+        gridlines=True,
+        plotjoined=True,
+        frame=True
+    )
+\end{sagesilent}
+
+\begin{figure}[H]
+    \centering
+    \sageplot{my_step_response_plot}
+    \caption{Step response of a RL high-pass}
+\end{figure}
+```
+
+This example would result in the following step response plot:
+
+![image](https://user-images.githubusercontent.com/28979769/230917968-169e200c-d700-4a5f-99c8-75bdace85db1.png)
+
+If you would like to use the data for further analysis, please note that the data has been merged with `data = list(zip(x, y))` to allow direct plotting. To extract the $x$ and $y$ values back, use `x, y = list(zip(*data))`:
+
+```python
+my_step_response_data = my_filter.plot_data_step()
+
+time, amp = list(zip(*my_step_response_data))
+```
 
 # Todo
 
