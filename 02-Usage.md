@@ -18,10 +18,10 @@
     * [Bode plot](#bode-plot)
     * [Group delay](#group-delay)
     * [Step response](#step-response)
-* Preconfigured commands
+* [Preconfigured commands](#preconfigured-commands)
   * Include SVGs
   * Print/Format numbers, objects and variables
-* Recommended and preconfigured packages
+* [Recommended and preconfigured packages](recommended-and-preconfigured-packages)
   * Draw circuits _(circuitikz)_
   * Print numbers _(siunitx)_
 
@@ -600,6 +600,18 @@ my_step_response_data = my_filter.plot_data_step()
 
 time, amp = list(zip(*my_step_response_data))
 ```
+
+# Preconfigured commands
+
+To simplify common scenarios, the template contains some preconfigured LaTeX commands:
+
+## Include SVGs
+
+## Print/Format numbers, objects and variables
+
+# Recommended and preconfigured packages
+
+The template includes some useful packages to simplify common scenarios. A few not-so-common ones are not enabled by default. They can be activated in the file `styles/main.sty` under the "Enable or disable packages" > "technical / scientific packages" section. To activate a package, uncomment the corresponding line. Already preconfigured packages are listed here:
 
 # Todo
 
