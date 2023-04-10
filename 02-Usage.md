@@ -1,5 +1,3 @@
-> ⚠ Work in Progress ⚠ ... further information will be available soon
-
 **Table of contents**
 
 * [Basics](#basics)
@@ -23,7 +21,10 @@
   * [Include SVGs](#include-svgs)
 * [Recommended and preconfigured packages](#recommended-and-preconfigured-packages)
   * [Print numbers](#print-numbers) _(siunitx)_
+  * [Create graphics](#create-graphics) _(tikz)_
   * [Draw circuits](#draw-circuits) _(circuitikz)_
+  * [Draw molecules](#draw-molecules) _(chemfig)_
+  * [Chemistry macros](#chemistry-macros) _(chemmacros)_
 
 # Basics
 
