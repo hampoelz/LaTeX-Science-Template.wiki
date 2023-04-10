@@ -361,7 +361,7 @@ As an example, we plot the voltage as a function of the resistance. We have to d
     )
 \end{sagesilent}
 
-\begin{figure}[H]
+\begin{figure}
     \centering
     \sageplot{my_measured_data_plot}
     \caption{Output characteristic \textbf{$V = f(R)$} with measured data}
@@ -401,7 +401,7 @@ As an example, we can smooth and interpolate our data and plot it. Again, we hav
     )
 \end{sagesilent}
 
-\begin{figure}[H]
+\begin{figure}
     \centering
     \sageplot{my_measured_data_smooth_plot}
     \caption{Output characteristic \textbf{$V = f(R)$} with interpolated data}
@@ -482,7 +482,7 @@ The data is already merged and can be plotted directly: _(The transfer function 
     )
 \end{sagesilent}
 
-\begin{figure}[H]
+\begin{figure}
     \centering
     \begin{subfigure}{\textwidth}
         \centering
@@ -534,7 +534,7 @@ The data is already merged and can be plotted directly: _(The transfer function 
     )
 \end{sagesilent}
 
-\begin{figure}[H]
+\begin{figure}
     \centering
     \sageplot{my_group_delay_plot}
     \caption{Group delay of a RL high-pass}
@@ -583,7 +583,7 @@ The data is already merged and can be plotted directly: _(The transfer function 
     )
 \end{sagesilent}
 
-\begin{figure}[H]
+\begin{figure}
     \centering
     \sageplot{my_step_response_plot}
     \caption{Step response of a RL high-pass}
@@ -753,7 +753,7 @@ As an example, let's draw a simple RL circuit:
 \ctikzset{american}   % american symbols
 %\ctikzset{european}   % european symbols
 
-\begin{figure}[H]
+\begin{figure}
     \centering
     \begin{circuitikz}
         \coordinate (in+) at (0,0);
