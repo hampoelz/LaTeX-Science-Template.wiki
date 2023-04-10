@@ -611,7 +611,7 @@ To simplify common scenarios, the template contains some preconfigured LaTeX com
 
 # Recommended and preconfigured packages
 
-The template includes some useful packages to simplify common scenarios. A few not-so-common ones are not enabled by default. They can be activated in the file `styles/main.sty` under the "Enable or disable packages" > "technical / scientific packages" section. To activate a package, uncomment the corresponding line. Already preconfigured packages are listed here:
+The template includes some useful packages to simplify common scenarios. A few not-so-common ones are not enabled by default. They can be activated in the file `styles/main.sty` under the "Enable or disable packages" > "technical / scientific packages" section. To activate a package, uncomment the corresponding line.
 
 # Todo
 
