@@ -607,6 +607,99 @@ To simplify common scenarios, the template contains some preconfigured LaTeX com
 
 ## Print/Format numbers, objects and variables
 
+Execute Sage code and print the result formatted using LaTeX in the document. Numbers are further formatted by siunitx package to provide the best readability and high configurability. Optionally, also an SI unit can be attached directly.
+
+- **Usage:** `\var{<Sage code>}`
+
+Depending on the object, the best possible representation is chosen. Result are represented numerically, if possible. If there is no mathematical object, simple text will be printed. 
+
+**Note:** When outputting objects such as vectors or matrices, make sure you use math mode, so use dollar signs or a displayed math environment as appropriate. For numbers or non-mathematical objects, this is not necessarily required. 
+
+You can customize the number format according to your requirements. You may want to change the decimal marker, the separator for the group of digits, or the symbol for the complex root. More advanced settings are also available, such as the range for the exponent, to print numbers in scientific form. A set of commonly used settings can be found in the file `styles/main.sty` in the section "Configurations" > "technical / scientific". To apply an appropriate configuration, uncomment it.
+
+> For even more configurations, check out the documentation of the `siunitx` package: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
+
+Examples showing the formatting of mathematical objects can be found in the test PDF [LaTeX-Science-Template.pdf](https://github.com/hampoelz/LaTeX-Science-Template/releases/download/build/LaTeX-Science-Template.pdf).
+
+To append a unit to your result, use the following command:
+
+- **Usage:** `\SIvar{<Sage code>}{<SI unit>}`
+
+The command works exactly the same as `\var`. The unit must be specified with the corresponding macro. Here is a list with the most common SI units:
+
+### SI prefixes
+
+  |Prefix|Command  |Symbol|Power  |   |Prefix|Command  |Symbol|Power  |
+  |------|---------|:----:|------:|---|------|---------|:----:|------:|
+  |quecto|`\quecto`|  q   |  $-30$|   |deca  |`\deca`  |  da  |    $1$|
+  |ronto |`\ronto` |  r   |  $-27$|   |hecto |`\hecto` |  h   |    $2$|
+  |yocto |`\yocto` |  y   |  $-24$|   |kilo  |`\kilo`  |  k   |    $3$|
+  |atto  |`\atto`  |  a   |  $-18$|   |mega  |`\mega`  |  M   |    $6$|
+  |zepto |`\zepto` |  Z   |  $-21$|   |giga  |`\giga`  |  G   |    $9$|
+  |femto |`\femto` |  f   |  $-15$|   |tera  |`\tera`  |  T   |   $12$|
+  |pico  |`\pico`  |  p   |  $-12$|   |peta  |`\peta`  |  P   |   $15$|
+  |nano  |`\nano`  |  n   |   $-9$|   |exa   |`\exa`   |  E   |   $18$|
+  |micro |`\micro` |  µ   |   $-6$|   |zetta |`\zetta` |  Z   |   $21$|
+  |milli |`\milli` |  m   |   $-3$|   |yotta |`\yotta` |  Y   |   $24$|
+  |centi |`\centi` |  C   |   $-2$|   |ronna |`\ronna` |  R   |   $27$|
+  |deci  |`\deci`  |  d   |   $-1$|   |quetta|`\quetta`|  Q   |   $30$|
+
+### SI base units
+
+  |Unit    |Command    |Symbol|
+  |--------|-----------|:----:|
+  |ampere  |`\ampere`  |  A   |
+  |candela |`\candela` |  cd  |
+  |kelvin  |`\kelvin`  |  K   |
+  |kilogram|`\kilogram`|  kg  |
+  |metre   |`\metre`   |  m   |
+  |mole    |`\mole`    | mol  |
+  |second  |`\second`  |  S   |
+
+### SI derived units
+
+  |Unit          |Command         |Symbol|   |Unit     |Command     |Symbol|
+  |--------------|----------------|:----:|---|---------|------------|:----:|
+  |becquerel     |`\becquerel`    |  Bq  |   |newton   |`\newton`   |  N   |
+  |degree Celsius|`\degreeCelsius`|  °C  |   |ohm      |`\ohm`      |  Ω   |
+  |coulomb       |`\coulomb`      |  C   |   |pascal   |`\pascal`   |  Pa  |
+  |farad         |`\farad`        |  F   |   |radian   |`\radian`   | rad  |
+  |gray          |`\gray`         |  Gy  |   |siemens  |`\siemens`  |  S   |
+  |hertz         |`\hertz`        |  Hz  |   |sievert  |`\sievert`  |  Sv  |
+  |henry         |`\henry`        |  H   |   |steradian|`\steradian`|  sr  |
+  |joule         |`\joule`        |  J   |   |tesla    |`\tesla`    |  T   |
+  |lumen         |`\lumen`        |  lm  |   |volt     |`\volt`     |  V   |
+  |katal         |`\katal`        | kat  |   |watt     |`\watt`     |  W   |
+  |lux           |`\lux`          |  lx  |   |weber    |`\weber`    |  Wb  |
+
+### Non-SI units _accepted for use with the International System of Units_
+
+  |Unit             |Command             |Symbol|   |Unit                 |Command             |Symbol|
+  |-----------------|--------------------|:----:|---|---------------------|--------------------|:----:|
+  |astronomicalunit |`\astronomicalunit` |  au  |   |hour                 |`\hour`             |  h   |
+  |bel              |`\bel`              |  B   |   |litre                |`\litre`            |  L   |
+  |dalton           |`\dalton`           |  Da  |   |                     |`\liter`            |  L   |
+  |day              |`\day`              |  d   |   |minute (plane angle) |`\arcminute`        |  ′   |
+  |decibel          |`\decibel`          |  dB  |   |minute (time)        |`\minute`           | min  |
+  |degree           |`\degree`           |  °   |   |second (plane angle) |`\arcsecond`        |  ′′  |
+  |electronvolt     |`\electronvolt`     |  eV  |   |neper                |`\neper`            |  Np  |
+  |hectare          |`\hectare`          |  ha  |   |tonne                |`\tonne`            |  t   |
+
+### Binary prefixes
+
+  |Prefix|Command|Symbol|Power|
+  |------|-------|:----:|----:|
+  |kibi  |`\kibi`|  Ki  | $10$|
+  |mebi  |`\mebi`|  Mi  | $20$|
+  |gibi  |`\gibi`|  Gi  | $30$|
+  |tebi  |`\tebi`|  Ti  | $40$|
+  |pebi  |`\pebi`|  Pi  | $50$|
+  |exbi  |`\exbi`|  Ei  | $60$|
+  |zebi  |`\zebi`|  Zi  | $70$|
+  |yobi  |`\yobi`|  Yi  | $80$|
+
+Further information as well as abbreviations for the SI unit macros are available in the siunitx package documentation: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
+
 ## Include SVGs
 
 # Recommended and preconfigured packages
