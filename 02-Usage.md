@@ -23,7 +23,7 @@
   * [Include SVGs](#include-svgs)
 * [Recommended and preconfigured packages](#recommended-and-preconfigured-packages)
   * [Print numbers](#print-numbers) _(siunitx)_
-  * Draw circuits _(circuitikz)_
+  * [Draw circuits](#draw-circuits) _(circuitikz)_
 
 # Basics
 
@@ -712,7 +712,7 @@ The template includes some useful packages to simplify common scenarios. A few n
 
 ## Print numbers
 
-The siunitx package provides a comprehensive set of tools for typesetting units and numbers in a consistent and easy-to-read manner. It allows users to easily enter numbers with units and format them according to established conventions, such as using a thin space between the value and the unit and ensuring consistent use of units and symbols in a document. The package also provides extensive support for scientific notation, complex numbers, and uncertainties in measurements. It is an essential tool for anyone working with technical or scientific text in LaTeX. Many parts of this template use functions from this package to format numbers.
+The siunitx package provides a comprehensive set of tools for typesetting units and numbers in a consistent and easy-to-read manner. It allows you to easily enter numbers with units and format them according to established conventions, such as using a thin space between the value and the unit and ensuring consistent use of units and symbols in a document. The package also provides extensive support for scientific notation, complex numbers, and uncertainties in measurements. It is an essential tool for anyone working with technical or scientific text in LaTeX. Many parts of this template use functions from this package to format numbers.
 
 A set of commonly used settings can be found in the file `styles/main.sty` in the section "Configurations" > "technical / scientific". To apply an appropriate configuration, uncomment it. For more configurations, check out the documentation of the siunitx package: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
 
@@ -724,12 +724,76 @@ If you want to print Sage objects, see the section [Print/Format numbers, object
 
 - `\qty{<Number>}{<Unit>}`: Combines the functionality of `\num` and `\unit`. A collection of units and prefixes can be found in section [Print/Format numbers, objects and variables](#si-prefixes).
 
+useful links:
+- using siunitx: http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf
 
+## Create graphics
 
-# Todo
+The tikz package provides a powerful and flexible system for creating high-quality graphics and diagrams directly in LaTeX documents. With tikz, you can create complex graphics with a variety of shapes, colors, and styles, as well as advanced features such as shading, transparency, and blending. Tikz also provides support for creating animations and interactive graphics, making it a popular choice for creating technical illustrations, flowcharts, and diagrams in a variety of fields, from mathematics and physics to computer science and engineering.
 
+useful links:
+- tikz wiki: https://en.wikibooks.org/wiki/LaTeX/PGF/TikZ
+- using tikz: http://mirrors.ctan.org/graphics/pgf/base/doc/pgfmanual.pdf
+
+## Draw circuits
+
+The circuitikz package provides a powerful and flexible system for creating high-quality electrical circuit diagrams directly in LaTeX documents. With circuitikz, you can create a variety of circuit components such as resistors, capacitors, transistors, and more in a simple syntax that closely resembles the natural language of circuit design. The package also includes support for creating your own circuit symbols as well as labeling and annotating schematics.
+
+**Note:** You can use the `\SIvar` command within circuits to insert values directly from Sage calculations.
+
+The template contains two commands, for more beautiful voltage and current arrows. The position of the voltage or current arrow must still be specified with the parameter $v$ or $i$ on the node.
+
+- `\voltage{<node name>}{<label}`: Draw an voltage arrow along the specified node
+- `\current{<node name>}{<label>}`: Draw an inline current arrow on the specified node
+
+As an example, let's draw a simple RL circuit:
+
+```tex
+\ctikzset{american}   % american symbols
+%\ctikzset{european}   % european symbols
+
+\begin{figure}[H]
+    \centering
+    \begin{circuitikz}
+        \coordinate (in+) at (0,0);
+        \coordinate (in-) at (0,-2);+
+
+        \draw
+        (in+) to[R=$R$,name=R1,i>^,o-] ++(4,0) coordinate (aux1)
+        to[short,-o] ++(2,0) coordinate (out+)
+
+        (aux1) to[cute inductor=$L$,*-*] (aux1 |- in-)
+
+        (in-) to[short,o-o] (in- -| out+) coordinate (out-)
+
+        (in+) to[open,name=inV,v] (in-)
+        (out+) to[open,name=outV,v^] (out-)
+        ;
+
+        \current{R1}{$I$}
+        \voltage{inV}{$V_{in}$}
+        \voltage{outV}{$V_{out}$}
+    \end{circuitikz}
+\end{figure}
 ```
-% cultural style for circuits
-\ctikzset{european}                % european symbols
-\ctikzset{american}                % american symbols
-```
+
+this will produce:
+
+![image](https://user-images.githubusercontent.com/28979769/230973280-e07af2d3-f418-42c8-afbe-e83fd8944fb0.png)
+
+useful links:
+- using circuitikz: http://mirrors.ctan.org/graphics/pgf/contrib/circuitikz/doc/circuitikzmanual.pdf
+
+## Draw molecules
+
+The chemfig package provides a convenient and intuitive system for drawing chemical structures and reactions directly in LaTeX documents. With chemfig, you can easily create complex molecular diagrams using syntax that closely resembles the natural language of chemistry, such as specifying atoms and bonds with simple text-based commands. The package also supports a variety of chemical structures and reactions, including rings, chains, double bonds and more.
+
+useful links:
+- using chemfig: http://mirrors.ctan.org/macros/generic/chemfig/chemfig-en.pdf
+
+## Chemistry macros
+
+The chemmacros package is a comprehensive toolkit for chemists that provides a wide range of macros and commands for entering various chemical elements and compounds, as well as reactions and spectra. With chemmacros, you can easily create custom environments for different types of chemical reactions, as well as easily enter and format NMR and IR spectra. The package also provides support for chemical formulas, equations, and units, and includes functions for numbering and referencing chemical compounds and reactions.
+
+useful links:
+- using chemmacros: http://mirrors.ctan.org/macros/latex/contrib/chemmacros/chemmacros-manual.pdf
