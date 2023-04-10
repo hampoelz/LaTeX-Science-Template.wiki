@@ -20,9 +20,9 @@
     * [Step response](#step-response)
 * [Preconfigured commands](#preconfigured-commands)
   * [Print/Format numbers, objects and variables](#printformat-numbers-objects-and-variables)
-  * Include SVGs
+  * [Include SVGs](#include-svgs)
 * [Recommended and preconfigured packages](#recommended-and-preconfigured-packages)
-  * Print numbers _(siunitx)_
+  * [Print numbers](#print-numbers) _(siunitx)_
   * Draw circuits _(circuitikz)_
 
 # Basics
@@ -625,7 +625,7 @@ To append a unit to your result, use the following command:
 
 - **Usage:** `\SIvar{<Sage code>}{<SI unit>}`
 
-The command works exactly the same as `\var`. The unit must be specified with the corresponding macro. For easier access, below are lists of available unit macros. Further information as well as abbreviations for the macros are available in the siunitx package documentation: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
+The command works exactly the same as `\var`. The unit must be specified with the corresponding macro. These are entered in a method very similar to the reading of the unit name in English. For easier access, below are lists of available macros. Further information as well as abbreviations for the macros are available in the siunitx package documentation: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
 
 ### SI prefixes
 
@@ -700,9 +700,31 @@ The command works exactly the same as `\var`. The unit must be specified with th
 
 ## Include SVGs
 
+Embed SVG graphics into your document. This command works exactly the same as `\includegraphics`, but allows you to include svgs.
+
+- **Usage:** `\includesvg[<options>]{<file>}`
+
+Inkscape is required to use this command. Note that Inkscape needs to be present in your PATH environment variable.
+
 # Recommended and preconfigured packages
 
 The template includes some useful packages to simplify common scenarios. A few not-so-common ones are not enabled by default. They can be activated in the file `styles/main.sty` under the "Enable or disable packages" > "technical / scientific packages" section. To activate a package, uncomment the corresponding line.
+
+## Print numbers
+
+The siunitx package provides a comprehensive set of tools for typesetting units and numbers in a consistent and easy-to-read manner. It allows users to easily enter numbers with units and format them according to established conventions, such as using a thin space between the value and the unit and ensuring consistent use of units and symbols in a document. The package also provides extensive support for scientific notation, complex numbers, and uncertainties in measurements. It is an essential tool for anyone working with technical or scientific text in LaTeX. Many parts of this template use functions from this package to format numbers.
+
+A set of commonly used settings can be found in the file `styles/main.sty` in the section "Configurations" > "technical / scientific". To apply an appropriate configuration, uncomment it. For more configurations, check out the documentation of the siunitx package: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
+
+If you want to print Sage objects, see the section [Print/Format numbers, objects and variables](#printformat-numbers-objects-and-variables).
+
+- `\num{<Number>}`: Automatically format the specified number.
+
+- `\unit{<Unit>}` Typeset the symbol for a unit. Each unit and SI prefix has its corresponding macro.  These are entered in a method very similar to the reading of the unit name in English.
+
+- `\qty{<Number>}{<Unit>}`: Combines the functionality of `\num` and `\unit`. A collection of units and prefixes can be found in section [Print/Format numbers, objects and variables](#si-prefixes).
+
+
 
 # Todo
 
