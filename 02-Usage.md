@@ -617,7 +617,7 @@ Depending on the object, the best possible representation is chosen. Result are 
 
 You can customize the number format according to your requirements. You may want to change the decimal marker, the separator for the group of digits, or the symbol for the complex root. More advanced settings are also available, such as the range for the exponent, to print numbers in scientific form. A set of commonly used settings can be found in the file `styles/main.sty` in the section "Configurations" > "technical / scientific". To apply an appropriate configuration, uncomment it.
 
-> For even more configurations, check out the documentation of the `siunitx` package: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
+> For even more configurations, check out the documentation of the siunitx package: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
 
 Examples showing the formatting of mathematical objects can be found in the test PDF [LaTeX-Science-Template.pdf](https://github.com/hampoelz/LaTeX-Science-Template/releases/download/build/LaTeX-Science-Template.pdf).
 
@@ -625,7 +625,7 @@ To append a unit to your result, use the following command:
 
 - **Usage:** `\SIvar{<Sage code>}{<SI unit>}`
 
-The command works exactly the same as `\var`. The unit must be specified with the corresponding macro. Here is a list with the most common SI units:
+The command works exactly the same as `\var`. The unit must be specified with the corresponding macro. For easier access, below are lists of available unit macros. Further information as well as abbreviations for the macros are available in the siunitx package documentation: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
 
 ### SI prefixes
 
@@ -697,8 +697,6 @@ The command works exactly the same as `\var`. The unit must be specified with th
   |exbi  |`\exbi`|  Ei  | $60$|
   |zebi  |`\zebi`|  Zi  | $70$|
   |yobi  |`\yobi`|  Yi  | $80$|
-
-Further information as well as abbreviations for the SI unit macros are available in the siunitx package documentation: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
 
 ## Include SVGs
 
