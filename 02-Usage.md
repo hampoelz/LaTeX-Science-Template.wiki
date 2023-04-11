@@ -36,6 +36,8 @@ To help you get started with SageMath, here is a useful overview: [doc.sagemath.
 
 The template uses a common folder structure to keep even larger documents organized. Therefore it is recommended to stick to this folder structure. However, it is not absolutely necessary. In the following overview only the folders and files are listed, which were added in this template. A listing and description of the remaining folders and files can be found in the base template: [hampoelz/LaTeX-Template/wiki/02-Usage#project-folder-structure](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#project-folder-structure).
 
+> TODO
+
 ```
 LaTeX-Document/
  +-- helpers/              # 
@@ -610,11 +612,15 @@ To simplify common scenarios, the template contains some preconfigured LaTeX com
 
 Execute Sage code and print the result formatted using LaTeX in the document. Numbers are further formatted by siunitx package to provide the best readability and high configurability. Optionally, also an SI unit can be attached directly.
 
-- **Usage:** `\var{<Sage code>}`
+**Usage:**
+  - `\var{<Sage code>}`
+  - `\var{<Sage code>, <ndigits>}`
 
 Depending on the object, the best possible representation is chosen. Result are represented numerically, if possible. If there is no mathematical object, simple text will be printed. 
 
 **Note:** When outputting objects such as vectors or matrices, make sure you use math mode, so use dollar signs or a displayed math environment as appropriate. For numbers or non-mathematical objects, this is not necessarily required. 
+
+The `ndigits` parameter is used to specify the number of decimal places for the printed number. This will round your number to the desired digit if `ndigits` is less than the number of decimal places of your number, otherwise your decimal places will be supplemented with zeros. If the parameter is not specified, unnecessary zeros are trimmed automatically. In case your number contains too many decimal places, they will be rounded to an easily readable number.
 
 You can customize the number format according to your requirements. You may want to change the decimal marker, the separator for the group of digits, or the symbol for the complex root. More advanced settings are also available, such as the range for the exponent, to print numbers in scientific form. A set of commonly used settings can be found in the file `styles/main.sty` in the section "Configurations" > "technical / scientific". To apply an appropriate configuration, uncomment it.
 
@@ -624,7 +630,9 @@ Examples showing the formatting of mathematical objects can be found in the test
 
 To append a unit to your result, use the following command:
 
-- **Usage:** `\SIvar{<Sage code>}{<SI unit>}`
+**Usage:**
+- `\SIvar{<Sage code>}{<SI unit>}`
+- `\SIvar{<Sage code>, <ndigits>}{<SI unit>}`
 
 The command works exactly the same as `\var`. The unit must be specified with the corresponding macro. These are entered in a method very similar to the reading of the unit name in English. For easier access, below are lists of available macros. Further information as well as abbreviations for the macros are available in the siunitx package documentation: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
 
