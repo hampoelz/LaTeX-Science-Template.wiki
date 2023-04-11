@@ -36,21 +36,14 @@ To help you get started with SageMath, here is a useful overview: [doc.sagemath.
 
 The template uses a common folder structure to keep even larger documents organized. Therefore it is recommended to stick to this folder structure. However, it is not absolutely necessary. In the following overview only the folders and files are listed, which were added in this template. A listing and description of the remaining folders and files can be found in the base template: [hampoelz/LaTeX-Template/wiki/02-Usage#project-folder-structure](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#project-folder-structure).
 
-> TODO
-
 ```
 LaTeX-Document/
- +-- helpers/              # 
- |   +-- __init__.tex      # 
- |   +-- format.sage       # 
- |   +-- ltspice.sage      # 
- |   +-- measures.sage     # 
- |   +-- tf_analysis.sage  # 
+ +-- helpers/              # folder for preconfigured sage functions
  +-- scripts/
- |   +-- sage.bat          # 
+ |   +-- sage.bat          # wrapper to execute sagemath on windows
  |   +-- ...
  +-- styles/
- |   +-- science.sty       # 
+ |   +-- science.sty       # style file for preconfigured scientific commands
  |   +-- ...
  +-- tests/
  +-- ...
@@ -631,8 +624,8 @@ Examples showing the formatting of mathematical objects can be found in the test
 To append a unit to your result, use the following command:
 
 **Usage:**
-- `\SIvar{<Sage code>}{<SI unit>}`
-- `\SIvar{<Sage code>, <ndigits>}{<SI unit>}`
+- `\SIvar{<Sage code>}{<Unit>}`
+- `\SIvar{<Sage code>, <ndigits>}{<Unit>}`
 
 The command works exactly the same as `\var`. The unit must be specified with the corresponding macro. These are entered in a method very similar to the reading of the unit name in English. For easier access, below are lists of available macros. Further information as well as abbreviations for the macros are available in the siunitx package documentation: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
 
@@ -711,7 +704,7 @@ The command works exactly the same as `\var`. The unit must be specified with th
 
 Embed SVG graphics into your document. This command works exactly the same as `\includegraphics`, but allows you to include svgs.
 
-- **Usage:** `\includesvg[<options>]{<file>}`
+- **Usage:** `\includesvg[<Options>]{<File>}`
 
 Inkscape is required to use this command. Note that Inkscape needs to be present in your PATH environment variable.
 
@@ -752,8 +745,8 @@ The circuitikz package provides a powerful and flexible system for creating high
 
 The template contains two commands, for more beautiful voltage and current arrows. The position of the voltage or current arrow must still be specified with the parameter $v$ or $i$ on the node.
 
-- `\voltage{<node name>}{<label}`: Draw an voltage arrow along the specified node
-- `\current{<node name>}{<label>}`: Draw an inline current arrow on the specified node
+- `\voltage{<Node>}{<Label}`: Draw an voltage arrow along the specified node
+- `\current{<Node>}{<Label>}`: Draw an inline current arrow on the specified node
 
 As an example, let's draw a simple RL circuit:
 
