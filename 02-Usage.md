@@ -28,7 +28,7 @@
 
 # Basics
 
-As this template is based on the base template _([hampoelz/LaTeX-Template](https://github.com/hampoelz/LaTeX-Template))_ and adds only some commands and configurations for technical and scientific use, it is assumed that you are already familiar with the basics of the base template. On this page only the added commands and configurations are documented. The basic documentation of the base template can be found at [hampoelz/LaTeX-Template/wiki/02-Usage](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage). Knowledge about Python and SageMath is also recommended for the use of the template.
+As this template is based on the base template _([hampoelz/LaTeX-Template](https://github.com/hampoelz/LaTeX-Template))_ and adds some commands and configurations for technical and scientific use, it is assumed that you are already familiar with the basics of the base template. On this page only the added commands and configurations are documented. The basic documentation of the base template can be found at [hampoelz/LaTeX-Template/wiki/02-Usage](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage). Knowledge about Python and SageMath is also recommended for the use of the template.
 
 To help you get started with SageMath, here is a useful overview: [doc.sagemath.org/html/en/](https://doc.sagemath.org/html/en/). You can also play around a bit, and test your code by using SageMathCell to run your Sage code online before you use it: [sagecell.sagemath.org](https://sagecell.sagemath.org/). I strongly recommend testing complex code in SageMathCell beforehand, especially for larger documents, to avoid some headaches.
 
@@ -38,12 +38,13 @@ The template uses a common folder structure to keep even larger documents organi
 
 ```
 LaTeX-Document/
- +-- helpers/              # folder for preconfigured sage functions
+ +-- helpers/           # folder for preconfigured sage functions
  +-- scripts/
- |   +-- sage.bat          # wrapper to execute sagemath on windows
+ |   +-- sage.bat       # wrapper to execute sagemath on windows
  |   +-- ...
  +-- styles/
- |   +-- science.sty       # style file for preconfigured scientific commands
+ |   +-- science.sty    # style file for preconfigured scientific commands
+ |   +-- main.sty       # file for configurations, enable/disable predefined packages
  |   +-- ...
  +-- tests/
  +-- ...
@@ -122,7 +123,7 @@ this will produce:
 
 ## Inserting graphics and plots
 
-You can also include plots WITHOUT the need to manually create a plot, export it as an EPS or PDF file and insert it yourself with the correct file name:
+You can also include plots WITHOUT the need to manually create a plot, export it as an EPS or PDF file and insert it yourself with the correct file name. You need only worry about the logical/mathematical structure of your document ("I need a plot of the sine curve over the interval $[0, 2\pi]$ here"), while SageTeX takes care of the gritty details of producing the file and sourcing it into your document.
 
 - `\sageplot{<graphics obj>}`: Plots the given Sage graphics object and inserts it into your document. It does not have to actually be a plot of a function, it can be any Sage graphics object.
 
@@ -130,9 +131,7 @@ Additional information about `\sageplot` can be found in the "Graphics and Plott
 
 To help you get started with plotting, here is a useful overview: [doc.sagemath.org/html/en/reference/plotting/](https://doc.sagemath.org/html/en/reference/plotting/)
 
-**❗ Important:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document.
-
-> You need only worry about the logical/mathematical structure of your document ("I need a plot of the sine curve over the interval $[0, 2\pi]$ here"), while SageTeX takes care of the gritty details of producing the file and sourcing it into your document.
+**❗ Important:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document
 
 You can insert a plot of a sine curve by writing this:
 
@@ -413,7 +412,7 @@ The transfer function is a mathematical tool used to analyze linear systems in e
 
 For easy analysis of transfer functions, the template provides the `TransferFunction` class:
 
-- `TransferFunction(<expr>, <freq_start>, <freq_stop>, <freq_steps>)`: Represents a linear time-invariant system _(lti)_ for analysis. Use the `expr` parameter to specify the expression of your transfer function _(in terms of the Laplace variable $s$)_. A valid Sage expression is required. Using the parameters `freq_start`, `freq_stop` and `freq_steps` you set the start and stop frequency of your analysis in Hz as the number of steps in which the intermediate frequency is increased.
+- `TransferFunction(<expr>, <freq_start>, <freq_stop>, <freq_steps>)`: Represents a linear time-invariant system _(lti)_ for analysis. Use the `expr` parameter to specify the expression of your transfer function (in terms of the Laplace variable $s$). A valid Sage expression is required. Using the parameters `freq_start`, `freq_stop` and `freq_steps` you set the start and stop frequency of your analysis in Hz as the number of steps in which the intermediate frequency is increased.
 
 As a reminder: $j \omega$ is expressed as Laplace variable $s$ due to the Laplace transformation. Where $j$ is the imaginary unit and $\omega$ is the frequency in radians per second ($\omega = 2 \pi f$). 
 
@@ -440,7 +439,7 @@ For the resistor, for example, choose $100\Omega$ and for the coil $530mH$. Furt
 
 ### Bode plot
 
-The bode plot displays the transfer function in the frequency domain as two plots: one for magnitude and one for phase, with magnitude in decibels and phase in degrees. The template provides functions to generate data for a bode plot analysis from your TransferFunction object. You can obtain the data for frequency domain in hertz or in radians per second.
+The bode plot displays the transfer function in the frequency domain as two plots: One plot for magnitude and another for phase, where the magnitude is in decibels and the phase is in degrees. The template provides functions to generate data for a bode plot analysis from your TransferFunction object. You can obtain the data for frequency domain in hertz or in radians per second.
 
 - `TransferFunction.plot_data_freq_mag_bode()`: Returns the magnitude data of the transfer function, where the frequency is in hertz and the magnitude is in decibels.
 
@@ -603,7 +602,7 @@ To simplify common scenarios, the template contains some preconfigured LaTeX com
 
 ## Print/Format numbers, objects and variables
 
-Execute Sage code and print the result formatted using LaTeX in the document. Numbers are further formatted by siunitx package to provide the best readability and high configurability. Optionally, also an SI unit can be attached directly.
+Execute Sage code and print the result formatted using LaTeX in the document. Numbers are further formatted by the siunitx package to provide the best readability and high configurability. Optionally, also an SI unit can be attached directly.
 
 **Usage:**
   - `\var{<Sage code>}`
@@ -716,6 +715,8 @@ The template includes some useful packages to simplify common scenarios. A few n
 
 The siunitx package provides a comprehensive set of tools for typesetting units and numbers in a consistent and easy-to-read manner. It allows you to easily enter numbers with units and format them according to established conventions, such as using a thin space between the value and the unit and ensuring consistent use of units and symbols in a document. The package also provides extensive support for scientific notation, complex numbers, and uncertainties in measurements. It is an essential tool for anyone working with technical or scientific text in LaTeX. Many parts of this template use functions from this package to format numbers.
 
+This package is enabled by default as template functions depend on it.
+
 A set of commonly used settings can be found in the file `styles/main.sty` in the section "Configurations" > "technical / scientific". To apply an appropriate configuration, uncomment it. For more configurations, check out the documentation of the siunitx package: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
 
 If you want to print Sage objects, see the section [Print/Format numbers, objects and variables](#printformat-numbers-objects-and-variables).
@@ -733,6 +734,8 @@ useful links:
 
 The tikz package provides a powerful and flexible system for creating high-quality graphics and diagrams directly in LaTeX documents. With tikz, you can create complex graphics with a variety of shapes, colors, and styles, as well as advanced features such as shading, transparency, and blending. Tikz also provides support for creating animations and interactive graphics, making it a popular choice for creating technical illustrations, flowcharts, and diagrams in a variety of fields, from mathematics and physics to computer science and engineering.
 
+This package is enabled by default.
+
 useful links:
 - tikz wiki: https://en.wikibooks.org/wiki/LaTeX/PGF/TikZ
 - using tikz: http://mirrors.ctan.org/graphics/pgf/base/doc/pgfmanual.pdf
@@ -740,6 +743,8 @@ useful links:
 ## Draw circuits
 
 The circuitikz package provides a powerful and flexible system for creating high-quality electrical circuit diagrams directly in LaTeX documents. With circuitikz, you can create a variety of circuit components such as resistors, capacitors, transistors, and more in a simple syntax that closely resembles the natural language of circuit design. The package also includes support for creating your own circuit symbols as well as labeling and annotating schematics.
+
+This package is enabled by default.
 
 **Note:** You can use the `\SIvar` command within circuits to insert values directly from Sage calculations.
 
@@ -790,12 +795,16 @@ useful links:
 
 The chemfig package provides a convenient and intuitive system for drawing chemical structures and reactions directly in LaTeX documents. With chemfig, you can easily create complex molecular diagrams using syntax that closely resembles the natural language of chemistry, such as specifying atoms and bonds with simple text-based commands. The package also supports a variety of chemical structures and reactions, including rings, chains, double bonds and more.
 
+This package is not enabled by default.
+
 useful links:
 - using chemfig: http://mirrors.ctan.org/macros/generic/chemfig/chemfig-en.pdf
 
 ## Chemistry macros
 
 The chemmacros package is a comprehensive toolkit for chemists that provides a wide range of macros and commands for entering various chemical elements and compounds, as well as reactions and spectra. With chemmacros, you can easily create custom environments for different types of chemical reactions, as well as easily enter and format NMR and IR spectra. The package also provides support for chemical formulas, equations, and units, and includes functions for numbering and referencing chemical compounds and reactions.
+
+This package is not enabled by default.
 
 useful links:
 - using chemmacros: http://mirrors.ctan.org/macros/latex/contrib/chemmacros/chemmacros-manual.pdf
