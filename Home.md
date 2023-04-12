@@ -20,7 +20,7 @@
 - Perform symbolic and numerical calculations, solve equations, differentiate and integrate functions, and more right in your document using the fully integrated [SageMath](https://www.sagemath.org/) computer algebra system
 - Access popular packages such as [NumPy](https://numpy.org/), [SciPy](https://scipy.org/), [matplotlib](https://matplotlib.org/), [Sympy](https://www.sympy.org/), [Maxima](http://maxima.sourceforge.net/), [GAP](https://www.gap-system.org/), [FLINT](http://www.flintlib.org/), [R](http://www.r-project.org/) and [many more](https://doc.sagemath.org/html/en/reference/spkg/)
 - Import simulations from LTSpice for further analysis, visualization or calculation
-- Analyze your measurement data by automatically creating tables from it and visualize and/or smooth this data directly.
+- Analyze your measurement data by automatically creating tables from it and visualize and/or smooth this data directly
 - Analyze transfer functions and visualize results with Bode diagrams, step responses, and group delays
 - Print and format numbers, objects and variables beautified in the document, making them easier to read and interpret
 
