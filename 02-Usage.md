@@ -293,10 +293,24 @@ The complete example would look like this:
 \end{sagesilent}
 ```
 
-If you would like to use the data for further analysis, you can use the following properties of your Measures object:
+If you would like to use the data for further analysis, you can use the following properties of your Measures object to conveniently access the data:
 
 - `Measures.rows`: Returns a list of lists, where each sublist represents a row of measurement data. Each row contains the corresponding values specified in the title parameter.
-- `Measures.columns`: Returns a list of lists, where each sublist represents a column of measurement data. Each column contains the corresponding values specified in the title parameter.
+- `Measures.columns`: Is similar to `rows`, but with columns.
+
+The Measures object defined above would thereby output the following data:
+
+```python
+my_measured_data.rows
+# returns:
+# [ [R  , V  , I ], [..., ..., ...], ... ]
+# [ [100, 3.5, 35], [..., ..., ...], ... ]
+
+my_measured_data.columns
+# returns:
+# [ [R  , ...], [V  , ...], [I , ...] ]
+# [ [100, ...], [3.5, ...], [35, ...] ]
+```
 
 ### Tabulating
 
@@ -411,6 +425,14 @@ By smoothing the pseudo data and overlaying it with the original points, the gra
 
 ![image](https://user-images.githubusercontent.com/28979769/230795029-57e8bec4-06f4-4066-a033-987774abc2f8.png)
 
+If you would like to use the smoothed and interpolated data for further analysis, please note that the data has been merged with `data = list(zip(x, y))` to allow direct plotting. To extract the $x$ and $y$ values back, use `x, y = list(zip(*data))`:
+
+```python
+my_smoothed_data = my_measured_data.g1d_smooth(index_R, index_U, sigma=0.75, connect=True),
+
+ohms, volts = list(zip(*my_smoothed_data))
+```
+
 ## Transfer function analysis
 
 The transfer function is a mathematical tool used to analyze linear systems in electrical engineering. It measures the ratio of output-to-input in the frequency domain and provides useful insight into the behavior of a system. The analysis includes bode plot, step response and group delay construction.
@@ -437,7 +459,6 @@ For the resistor, for example, choose $100\Omega$ and for the coil $530mH$. Furt
 
     expr = (s*L)/(R+s*L)
     
-
     my_filter = TransferFunction(expr, freq_start=1, freq_stop=10000, freq_steps=1)
 \end{sagesilent}
 ```
@@ -718,9 +739,9 @@ The template includes some useful packages to simplify common scenarios. A few n
 
 ## Print numbers
 
-The siunitx package provides a comprehensive set of tools for typesetting units and numbers in a consistent and easy-to-read manner. It allows you to easily enter numbers with units and format them according to established conventions, such as using a thin space between the value and the unit and ensuring consistent use of units and symbols in a document. The package also provides extensive support for scientific notation, complex numbers, and uncertainties in measurements. It is an essential tool for anyone working with technical or scientific text in LaTeX. Many parts of this template use functions from this package to format numbers.
+The siunitx package provides a comprehensive set of tools for typesetting units and numbers in a consistent and easy-to-read manner. It allows you to easily enter numbers with units and format them according to established conventions, such as using a thin space between the value and the unit and ensuring consistent use of units and symbols in a document. The package also provides extensive support for scientific notation, complex numbers, and uncertainties in measurements. It is an essential tool for anyone working with technical or scientific text in LaTeX. Many parts of the template use functions from this package to format numbers.
 
-This package is enabled by default as template functions depend on it.
+This package is enabled by default as some template functions depend on it.
 
 A set of commonly used settings can be found in the file `styles/main.sty` in the section "Configurations" > "technical / scientific". To apply an appropriate configuration, uncomment it. For more configurations, check out the documentation of the siunitx package: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
 
@@ -800,7 +821,7 @@ useful links:
 
 The chemfig package provides a convenient and intuitive system for drawing chemical structures and reactions directly in LaTeX documents. With chemfig, you can easily create complex molecular diagrams using syntax that closely resembles the natural language of chemistry, such as specifying atoms and bonds with simple text-based commands. The package also supports a variety of chemical structures and reactions, including rings, chains, double bonds and more.
 
-This package is not enabled by default.
+This package is disabled by default.
 
 useful links:
 - using chemfig: http://mirrors.ctan.org/macros/generic/chemfig/chemfig-en.pdf
@@ -809,7 +830,7 @@ useful links:
 
 The chemmacros package is a comprehensive toolkit for chemists that provides a wide range of macros and commands for entering various chemical elements and compounds, as well as reactions and spectra. With chemmacros, you can easily create custom environments for different types of chemical reactions, as well as easily enter and format NMR and IR spectra. The package also provides support for chemical formulas, equations, and units, and includes functions for numbering and referencing chemical compounds and reactions.
 
-This package is not enabled by default.
+This package is disabled by default.
 
 useful links:
 - using chemmacros: http://mirrors.ctan.org/macros/latex/contrib/chemmacros/chemmacros-manual.pdf
