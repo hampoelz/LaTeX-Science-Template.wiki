@@ -293,6 +293,11 @@ The complete example would look like this:
 \end{sagesilent}
 ```
 
+If you would like to use the data for further analysis, you can use the following properties of your Measures object:
+
+- `Measures.rows`: Returns a list of lists, where each sublist represents a row of measurement data. Each row contains the corresponding values specified in the title parameter.
+- `Measures.columns`: Returns a list of lists, where each sublist represents a column of measurement data. Each column contains the corresponding values specified in the title parameter.
+
 ### Tabulating
 
 After you initialised your Measures object, just insert the property `Measures.table` of your Measures object with `\var` or `\sage` at the desired position in your document: _(The Measures object used is the one from the previous example)_
