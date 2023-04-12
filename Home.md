@@ -46,7 +46,9 @@
 
 # Examples
 
-_Some examples will be available soon._
+* [LaTeX-Science-Template.pdf](https://github.com/hampoelz/LaTeX-Science-Template/releases/download/build/LaTeX-Science-Template.pdf)
+
+_More examples will be available soon._
 
 ---
 
