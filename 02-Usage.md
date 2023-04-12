@@ -68,7 +68,7 @@ _Additional notes: Unlike `\sage`, the command `\var` tries to represent the res
 
 - `\sagestr{<Sage code>}`: This command is identical to `\sage`, but it does not format the output for the code you give it using LaTeX. It simply executes the Sage code and transfers the result to your document.
 
-**❗ Important:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document.
+**ℹ Troubleshooting:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document.
 
 For example, you can write something like this:
 
@@ -98,7 +98,7 @@ There are also several LaTeX environments for typesetting and/or executing block
 
 - `sageverbatim`: This environment is the opposite of the one above. Whatever you type will be typeset, but not executed. This allows you to typeset pseudo-code, code that will fail, or take too much time to execute.
 
-**❗ Important:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document.
+**ℹ Troubleshooting:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document.
 
 This means you can do something like this:
 
@@ -131,7 +131,7 @@ Additional information about `\sageplot` can be found in the "Graphics and Plott
 
 To help you get started with plotting, here is a useful overview: [doc.sagemath.org/html/en/reference/plotting/](https://doc.sagemath.org/html/en/reference/plotting/)
 
-**❗ Important:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document
+**ℹ Troubleshooting:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document
 
 You can insert a plot of a sine curve by writing this:
 
