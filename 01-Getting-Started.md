@@ -19,7 +19,7 @@ _Depending on what programs you have already installed **up to ~10 GB** could be
 
 The script can be run multiple times to set up multiple documents.
 
-1. Navigate to the folder where you want to create a new document
+1. Navigate to the folder where you want to create a new document _(The script creates a new folder there for the document files)_
 3. Copy and paste the following command into the File Explorer address bar or into a console and press <kbd>Enter</kbd>:
 
 ```ps
