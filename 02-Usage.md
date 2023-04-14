@@ -190,7 +190,7 @@ The waveform data is already merged and can be plotted directly after selecting 
 
     my_simulation_plot = list_plot(
         my_simulation_data_Vout,
-        axes_labels=["Time in $\\unit{\\second}$", "$V_{out}$ in $\\unit{\\volt}$"],
+        axes_labels=["Time in s", "$V_{out}$ in V"],
         plotjoined=True,
         frame=True
     )
@@ -212,7 +212,7 @@ The waveform data is already merged and can be plotted directly after selecting 
         my_simulation_data_mag,
         scale='semilogx',
         figsize=[5.5,2],
-        axes_labels=["Frequency in $\\unit{\\hertz}$", "Magnitude in $\\unit{\\decibel}$"],
+        axes_labels=["Frequency in Hz", "Magnitude in dB"],
         plotjoined=True,
         frame=True
     )
@@ -221,7 +221,7 @@ The waveform data is already merged and can be plotted directly after selecting 
         my_simulation_data_pha,
         scale='semilogx',
         figsize=[5.5,2],
-        axes_labels=["Frequency in $\\unit{\\hertz}$", "Phase in $\\unit{\\degree}$"],
+        axes_labels=["Frequency in Hz", "Phase in $\degree$"],
         plotjoined=True,
         frame=True
     )
@@ -261,9 +261,9 @@ The `titles` parameter should be a list of strings describing each column of dat
 
 ```python
 titles = [
-    "$R$ in $\\unit{\\ohm}$",
-    "$V$ in $\\unit{\\volt}$", 
-    "$I$ in $\\unit{\\milli\\ampere}$"
+    "$R$ in $\Omega$",
+    "$V$ in V", 
+    "$I$ in A"
 ]
 ```
 
@@ -283,9 +283,9 @@ The complete example would look like this:
 \begin{sagesilent}
     my_measured_data = Measures(
         [
-            "$R$ in $\\unit{\\ohm}$",
-            "$V$ in $\\unit{\\volt}$", 
-            "$I$ in $\\unit{\\milli\\ampere}$"
+            "$R$ in $\Omega$",
+            "$V$ in $V$", 
+            "$I$ in $A$"
         ],
         [
             [100, 3.5, 35],
@@ -371,7 +371,7 @@ As an example, we plot the voltage as a function of the resistance. We have to d
     my_measured_data_plot = list_plot(
         my_measured_data.plot_data(index_RL, index_Ua),
         figsize=[5.5,2],
-        axes_labels=["$R$ in $\\unit{\\ohm}$", "$V$ in $\\unit{\\volt}$"],
+        axes_labels=["$R$ in $\Omega$", "$V$ in V"],
     )
 \end{sagesilent}
 
@@ -409,7 +409,7 @@ As an example, we can smooth and interpolate our data and plot it. Again, we hav
     my_measured_data_smooth_plot = line(
         my_measured_data.g1d_smooth(index_R, index_U, sigma=0.75, connect=True),
         figsize=[5.5,2],
-        axes_labels=["$R$ in $\\unit{\\ohm}$", "$V$ in $\\unit{\\volt}$"],
+        axes_labels=["$R$ in $\Omega$", "$V$ in V"],
         linestyle="--"
     )
 \end{sagesilent}
@@ -483,7 +483,7 @@ The data is already merged and can be plotted directly: _(The transfer function 
         my_filter.plot_data_freq_mag_bode(),
         scale='semilogx',
         figsize=[5.5,2],
-        axes_labels=["Frequency in $\\unit{\\hertz}$", "Magnitude in $\\unit{\\decibel}$"],
+        axes_labels=["Frequency in Hz", "Magnitude in dB"],
         plotjoined=True,
         frame=True
     )
@@ -492,7 +492,7 @@ The data is already merged and can be plotted directly: _(The transfer function 
         my_filter.plot_data_freq_pha_bode(),
         scale='semilogx',
         figsize=[5.5,2],
-        axes_labels=["Frequency in $\\unit{\\hertz}$", "Phase in $\\unit{\\degree}$"],
+        axes_labels=["Frequency in Hz", "Phase in $\degree$"],
         plotjoined=True,
         frame=True
     )
@@ -542,7 +542,7 @@ The data is already merged and can be plotted directly: _(The transfer function 
     my_group_delay_plot = list_plot(
         my_filter.plot_data_freq_gd(f_stop=1500),
         figsize=[5.5,2],
-        axes_labels=["Frequency in $\\unit{\\hertz}$", "Time in $\\unit{\\second}$"],
+        axes_labels=["Frequency in Hz", "Time in s"],
         plotjoined=True,
         frame=True
     )
@@ -589,7 +589,7 @@ The data is already merged and can be plotted directly: _(The transfer function 
     my_step_response_plot = list_plot(
         my_filter.plot_data_step(),
         figsize=[5.5,2],
-        axes_labels=["Time in $\\unit{\\second}$", "Amplitude"],
+        axes_labels=["Time in s", "Amplitude"],
         plotjoined=True,
         frame=True
     )
