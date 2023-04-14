@@ -131,7 +131,7 @@ Additional information about `\sageplot` can be found in the "Graphics and Plott
 
 To help you get started with plotting, here is a useful overview: [doc.sagemath.org/html/en/reference/plotting/](https://doc.sagemath.org/html/en/reference/plotting/)
 
-The template changes a few standard plot parameters of SageMath, for improved plotting:
+The template changes a few plot default parameters of SageMath, for improved plotting:
 
 ```python
 figsize = [5.5, 4],
