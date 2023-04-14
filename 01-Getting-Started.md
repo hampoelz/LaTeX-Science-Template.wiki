@@ -58,6 +58,8 @@ Note that there are some important things to keep in mind when installing SageMa
 
 Regardless of the installation method you choose, you have to add a [wrapper script](https://github.com/hampoelz/LaTeX-Science-Template/blob/main/scripts/sage.bat) to your PATH environment variable so that your LaTeX document will recognize the SageMath installation. It is mandatory that the script is named `sage.bat`. The script can be found at: [hampoelz/LaTeX-Science-Template/blob/main/scripts/sage.bat](https://github.com/hampoelz/LaTeX-Science-Template/blob/main/scripts/sage.bat)
 
+You also need to make SageTeX known to your TeX distribution. To do this, see the section "Make SageTeX known to TeX" in the [SageTeX installation guide](https://doc.sagemath.org/html/en/tutorial/sagetex.html#sec-sagetex-install).
+
 After everything is installed, set up your document based on this template:
 
 1. The first thing you need to do is create a new folder where the document will come
