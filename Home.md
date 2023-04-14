@@ -53,6 +53,16 @@
 
 _More examples will be available soon._
 
+The following examples were created with different templates, however, they are based on this project:
+
+* **Using [HTL_Labor-Template](https://github.com/hampoelz/HTL_Labor-Template):**
+  - [HTL_Labor-Template.pdf](https://github.com/hampoelz/HTL_Labor-Template/releases/download/build/HTL_Labor-Template.pdf)_, source code: [hampoelz/HTL_Labor-Template/tests/](https://github.com/hampoelz/HTL_Labor-Template/tree/main/tests)_
+  - HTL_Labor_AktiveFilter
+  - HTL_Labor_StromquelleNIV
+  - HTL_Labor_Spannungsstabilisierung
+  - HTL_FilterAnalyse
+
+
 ---
 
 <p align="center">
