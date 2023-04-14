@@ -210,18 +210,18 @@ The waveform data is already merged and can be plotted directly after selecting 
 
     my_simulation_plot_mag = list_plot(
         my_simulation_data_mag,
+        axes_labels=["Frequency in Hz", "Magnitude in dB"],
         scale='semilogx',
         figsize=[5.5,2],
-        axes_labels=["Frequency in Hz", "Magnitude in dB"],
         plotjoined=True,
         frame=True
     )
 
     my_simulation_plot_pha = list_plot(
         my_simulation_data_pha,
+        axes_labels=["Frequency in Hz", "Phase in $\degree$"],
         scale='semilogx',
         figsize=[5.5,2],
-        axes_labels=["Frequency in Hz", "Phase in $\degree$"],
         plotjoined=True,
         frame=True
     )
@@ -370,8 +370,8 @@ As an example, we plot the voltage as a function of the resistance. We have to d
 
     my_measured_data_plot = list_plot(
         my_measured_data.plot_data(index_RL, index_Ua),
-        figsize=[5.5,2],
         axes_labels=["$R$ in $\Omega$", "$V$ in V"],
+        figsize=[5.5,2]
     )
 \end{sagesilent}
 
@@ -408,8 +408,8 @@ As an example, we can smooth and interpolate our data and plot it. Again, we hav
 
     my_measured_data_smooth_plot = line(
         my_measured_data.g1d_smooth(index_R, index_U, sigma=0.75, connect=True),
-        figsize=[5.5,2],
         axes_labels=["$R$ in $\Omega$", "$V$ in V"],
+        figsize=[5.5,2],
         linestyle="--"
     )
 \end{sagesilent}
@@ -481,18 +481,18 @@ The data is already merged and can be plotted directly: _(The transfer function 
 \begin{sagesilent}
     my_bode_plot_mag = list_plot(
         my_filter.plot_data_freq_mag_bode(),
+        axes_labels=["Frequency in Hz", "Magnitude in dB"],
         scale='semilogx',
         figsize=[5.5,2],
-        axes_labels=["Frequency in Hz", "Magnitude in dB"],
         plotjoined=True,
         frame=True
     )
 
     my_bode_plot_pha = list_plot(
         my_filter.plot_data_freq_pha_bode(),
+        axes_labels=["Frequency in Hz", "Phase in $\degree$"],
         scale='semilogx',
         figsize=[5.5,2],
-        axes_labels=["Frequency in Hz", "Phase in $\degree$"],
         plotjoined=True,
         frame=True
     )
@@ -541,8 +541,8 @@ The data is already merged and can be plotted directly: _(The transfer function 
 \begin{sagesilent}
     my_group_delay_plot = list_plot(
         my_filter.plot_data_freq_gd(f_stop=1500),
-        figsize=[5.5,2],
         axes_labels=["Frequency in Hz", "Time in s"],
+        figsize=[5.5,2],
         plotjoined=True,
         frame=True
     )
@@ -588,8 +588,8 @@ The data is already merged and can be plotted directly: _(The transfer function 
 \begin{sagesilent}
     my_step_response_plot = list_plot(
         my_filter.plot_data_step(),
-        figsize=[5.5,2],
         axes_labels=["Time in s", "Amplitude"],
+        figsize=[5.5,2],
         plotjoined=True,
         frame=True
     )
