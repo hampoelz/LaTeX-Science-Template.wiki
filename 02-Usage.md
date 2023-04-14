@@ -131,6 +131,14 @@ Additional information about `\sageplot` can be found in the "Graphics and Plott
 
 To help you get started with plotting, here is a useful overview: [doc.sagemath.org/html/en/reference/plotting/](https://doc.sagemath.org/html/en/reference/plotting/)
 
+The template changes a few standard plot parameters of SageMath, for improved plotting:
+
+```python
+figsize = [5.5, 4],
+axes_labels_size = 1,
+gridlines = True
+```
+
 **ℹ Troubleshooting:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document
 
 You can insert a plot of a sine curve by writing this:
@@ -183,8 +191,6 @@ The waveform data is already merged and can be plotted directly after selecting 
     my_simulation_plot = list_plot(
         my_simulation_data_Vout,
         axes_labels=["Time in $\\unit{\\second}$", "$V_{out}$ in $\\unit{\\volt}$"],
-        axes_labels_size=1,
-        gridlines=True,
         plotjoined=True,
         frame=True
     )
@@ -207,8 +213,6 @@ The waveform data is already merged and can be plotted directly after selecting 
         scale='semilogx',
         figsize=[5.5,2],
         axes_labels=["Frequency in $\\unit{\\hertz}$", "Magnitude in $\\unit{\\decibel}$"],
-        axes_labels_size=1,
-        gridlines=True,
         plotjoined=True,
         frame=True
     )
@@ -218,8 +222,6 @@ The waveform data is already merged and can be plotted directly after selecting 
         scale='semilogx',
         figsize=[5.5,2],
         axes_labels=["Frequency in $\\unit{\\hertz}$", "Phase in $\\unit{\\degree}$"],
-        axes_labels_size=1,
-        gridlines=True,
         plotjoined=True,
         frame=True
     )
@@ -370,7 +372,6 @@ As an example, we plot the voltage as a function of the resistance. We have to d
         my_measured_data.plot_data(index_RL, index_Ua),
         figsize=[5.5,2],
         axes_labels=["$R$ in $\\unit{\\ohm}$", "$V$ in $\\unit{\\volt}$"],
-        axes_labels_size=1
     )
 \end{sagesilent}
 
@@ -409,7 +410,6 @@ As an example, we can smooth and interpolate our data and plot it. Again, we hav
         my_measured_data.g1d_smooth(index_R, index_U, sigma=0.75, connect=True),
         figsize=[5.5,2],
         axes_labels=["$R$ in $\\unit{\\ohm}$", "$V$ in $\\unit{\\volt}$"],
-        axes_labels_size=1,
         linestyle="--"
     )
 \end{sagesilent}
@@ -484,8 +484,6 @@ The data is already merged and can be plotted directly: _(The transfer function 
         scale='semilogx',
         figsize=[5.5,2],
         axes_labels=["Frequency in $\\unit{\\hertz}$", "Magnitude in $\\unit{\\decibel}$"],
-        axes_labels_size=1,
-        gridlines=True,
         plotjoined=True,
         frame=True
     )
@@ -495,8 +493,6 @@ The data is already merged and can be plotted directly: _(The transfer function 
         scale='semilogx',
         figsize=[5.5,2],
         axes_labels=["Frequency in $\\unit{\\hertz}$", "Phase in $\\unit{\\degree}$"],
-        axes_labels_size=1,
-        gridlines=True,
         plotjoined=True,
         frame=True
     )
@@ -547,8 +543,6 @@ The data is already merged and can be plotted directly: _(The transfer function 
         my_filter.plot_data_freq_gd(f_stop=1500),
         figsize=[5.5,2],
         axes_labels=["Frequency in $\\unit{\\hertz}$", "Time in $\\unit{\\second}$"],
-        axes_labels_size=1,
-        gridlines=True,
         plotjoined=True,
         frame=True
     )
@@ -596,8 +590,6 @@ The data is already merged and can be plotted directly: _(The transfer function 
         my_filter.plot_data_step(),
         figsize=[5.5,2],
         axes_labels=["Time in $\\unit{\\second}$", "Amplitude"],
-        axes_labels_size=1,
-        gridlines=True,
         plotjoined=True,
         frame=True
     )
