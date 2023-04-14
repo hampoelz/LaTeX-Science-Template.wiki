@@ -746,7 +746,7 @@ If you want to print Sage objects, see the section [Print/Format numbers, object
 - `\qty{<Number>}{<Unit>}`: Combines the functionality of `\num` and `\unit`. A collection of units and prefixes can be found in section [Print/Format numbers, objects and variables](#si-prefixes).
 
 useful links:
-- using siunitx: http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf
+- documentation : http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf
 
 ## Create graphics
 
@@ -755,8 +755,8 @@ The tikz package provides a powerful and flexible system for creating high-quali
 This package is enabled by default.
 
 useful links:
-- tikz wiki: https://en.wikibooks.org/wiki/LaTeX/PGF/TikZ
-- using tikz: http://mirrors.ctan.org/graphics/pgf/base/doc/pgfmanual.pdf
+- documentation: http://mirrors.ctan.org/graphics/pgf/base/doc/pgfmanual.pdf
+- wikibook: https://en.wikibooks.org/wiki/LaTeX/PGF/TikZ
 
 ## Draw circuits
 
@@ -807,7 +807,7 @@ this will produce:
 ![image](https://user-images.githubusercontent.com/28979769/230973280-e07af2d3-f418-42c8-afbe-e83fd8944fb0.png)
 
 useful links:
-- using circuitikz: http://mirrors.ctan.org/graphics/pgf/contrib/circuitikz/doc/circuitikzmanual.pdf
+- documentation: http://mirrors.ctan.org/graphics/pgf/contrib/circuitikz/doc/circuitikzmanual.pdf
 
 ## Draw molecules
 
@@ -816,7 +816,7 @@ The chemfig package provides a convenient and intuitive system for drawing chemi
 This package is disabled by default.
 
 useful links:
-- using chemfig: http://mirrors.ctan.org/macros/generic/chemfig/chemfig-en.pdf
+- documentation: http://mirrors.ctan.org/macros/generic/chemfig/chemfig-en.pdf
 
 ## Chemistry macros
 
@@ -825,4 +825,4 @@ The chemmacros package is a comprehensive toolkit for chemists that provides a w
 This package is disabled by default.
 
 useful links:
-- using chemmacros: http://mirrors.ctan.org/macros/latex/contrib/chemmacros/chemmacros-manual.pdf
+- documentation: http://mirrors.ctan.org/macros/latex/contrib/chemmacros/chemmacros-manual.pdf
