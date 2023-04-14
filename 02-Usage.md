@@ -60,13 +60,13 @@ To combine the power of SageMath and LaTeX, the template uses the sagtex package
 
 There are several ways to execute sage code and print results or values of other Python variables to your document. The most preferred way is to use the preconfigured LaTeX command `\var` as it automatically chooses the best formatting for you. This ensures that your output is best possible to read and interpret.
 
-- `\var{<Sage code>}`: Takes whatever Sage code you give it, and formats its output using LaTeX to display results simply and nicely in the document. Depending on the object, the best possible representation is chosen. When outputting objects such as vectors or matrices, make sure you use math mode, so use dollar signs or a math environment. For numbers or non-mathematical objects, this is not necessarily required. If there is no mathematical object, simple text will be printed. You can fully customize the number format and also add SI units directly to the result. For more details see the section [Print/Format numbers, objects and variables](#printformat-numbers-objects-and-variables)
+- `\var{<sage code>}`: Takes whatever Sage code you give it, and formats its output using LaTeX to display results simply and nicely in the document. Depending on the object, the best possible representation is chosen. When outputting objects such as vectors or matrices, make sure you use math mode, so use dollar signs or a math environment. For numbers or non-mathematical objects, this is not necessarily required. If there is no mathematical object, simple text will be printed. You can fully customize the number format and also add SI units directly to the result. For more details see the section [Print/Format numbers, objects and variables](#printformat-numbers-objects-and-variables)
 
-- `\sage{<Sage code>}`: This command is similar to `\var`, but the output is not fine-tuned and the formatting of numbers is not configurable. This can lead to difficult readability, especially for numbers. Also make sure you always use math mode, so use dollar signs or a displayed math environment as appropriate.
+- `\sage{<sage code>}`: This command is similar to `\var`, but the output is not fine-tuned and the formatting of numbers is not configurable. This can lead to difficult readability, especially for numbers. Also make sure you always use math mode, so use dollar signs or a displayed math environment as appropriate.
 
 _Additional notes: Unlike `\sage`, the command `\var` tries to represent the result numerically if possible. Other examples showing the differences between these two commands can be found in the test PDF [LaTeX-Science-Template.pdf](https://github.com/hampoelz/LaTeX-Science-Template/releases/download/build/LaTeX-Science-Template.pdf)._
 
-- `\sagestr{<Sage code>}`: This command is identical to `\sage`, but it does not format the output for the code you give it using LaTeX. It simply executes the Sage code and transfers the result to your document.
+- `\sagestr{<sage code>}`: This command is identical to `\sage`, but it does not format the output for the code you give it using LaTeX. It simply executes the Sage code and transfers the result to your document.
 
 **ℹ Troubleshooting:** If strange or incorrect outputs are displayed or the document refuses to be build, first try to run the the `clean` task _(see section [Preconfigured Scripts/Tasks](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage#preconfigured-scriptstasks) of the base template)_ to clean up temporary files and then rebuild the document.
 
@@ -623,8 +623,8 @@ To simplify common scenarios, the template contains some preconfigured LaTeX com
 Execute Sage code and print the result formatted using LaTeX in the document. Numbers are further formatted by the siunitx package to provide the best readability and high configurability. Optionally, also an SI unit can be attached directly.
 
 **Usage:**
-  - `\var{<Sage code>}`
-  - `\var{<Sage code>, <ndigits>}`
+  - `\var{<sage code>}`
+  - `\var{<sage code>, <ndigits>}`
 
 Depending on the object, the best possible representation is chosen. Result are represented numerically, if possible. If there is no mathematical object, simple text will be printed. 
 
@@ -641,8 +641,8 @@ Examples showing the formatting of mathematical objects can be found in the test
 To append a unit to your result, use the following command:
 
 **Usage:**
-- `\SIvar{<Sage code>}{<Unit>}`
-- `\SIvar{<Sage code>, <ndigits>}{<Unit>}`
+- `\SIvar{<sage code>}{<unit macro>}`
+- `\SIvar{<sage code>, <ndigits>}{<unit macro>}`
 
 The command works exactly the same as `\var`. The unit must be specified with the corresponding macro. These are entered in a method very similar to the reading of the unit name in English. For easier access, below are lists of available macros. Further information as well as abbreviations for the macros are available in the siunitx package documentation: [siunitx.pdf](http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf)
 
@@ -721,7 +721,7 @@ The command works exactly the same as `\var`. The unit must be specified with th
 
 Embed SVG graphics into your document. This command works exactly the same as `\includegraphics`, but allows you to include svgs.
 
-- **Usage:** `\includesvg[<Options>]{<File>}`
+- **Usage:** `\includesvg[<options>]{<file>}`
 
 Inkscape is required to use this command. Note that Inkscape needs to be present in your PATH environment variable.
 
@@ -739,11 +739,11 @@ A set of commonly used settings can be found in the file `styles/main.sty` in th
 
 If you want to print Sage objects, see the section [Print/Format numbers, objects and variables](#printformat-numbers-objects-and-variables).
 
-- `\num{<Number>}`: Automatically format the specified number.
+- `\num{<number>}`: Automatically format the specified number.
 
-- `\unit{<Unit>}` Typeset the symbol for a unit. Each unit and SI prefix has its corresponding macro.  These are entered in a method very similar to the reading of the unit name in English.
+- `\unit{<unit macro>}` Typeset the symbol for a unit. Each unit and SI prefix has its corresponding macro.  These are entered in a method very similar to the reading of the unit name in English.
 
-- `\qty{<Number>}{<Unit>}`: Combines the functionality of `\num` and `\unit`. A collection of units and prefixes can be found in section [Print/Format numbers, objects and variables](#si-prefixes).
+- `\qty{<number>}{<unit macro>}`: Combines the functionality of `\num` and `\unit`. A collection of units and prefixes can be found in section [Print/Format numbers, objects and variables](#si-prefixes).
 
 useful links:
 - documentation : http://mirrors.ctan.org/macros/latex/contrib/siunitx/siunitx.pdf
@@ -768,8 +768,8 @@ This package is enabled by default.
 
 The template contains two commands, for more beautiful voltage and current arrows. The position of the voltage or current arrow must still be specified with the parameter $v$ or $i$ on the node.
 
-- `\voltage{<Node>}{<Label}`: Draw an voltage arrow along the specified node
-- `\current{<Node>}{<Label>}`: Draw an inline current arrow on the specified node
+- `\voltage{<node>}{<label}`: Draw an voltage arrow along the specified node
+- `\current{<node>}{<label>}`: Draw an inline current arrow on the specified node
 
 As an example, let's draw a simple RL circuit:
 
