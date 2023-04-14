@@ -49,7 +49,7 @@
 
 # Examples
 
-* [LaTeX-Science-Template.pdf](https://github.com/hampoelz/LaTeX-Science-Template/releases/download/build/LaTeX-Science-Template.pdf)
+* [LaTeX-Science-Template.pdf](https://github.com/hampoelz/LaTeX-Science-Template/releases/download/build/LaTeX-Science-Template.pdf)_, source code: [LaTeX-Science-Template/tests/](https://github.com/hampoelz/LaTeX-Science-Template/tree/main/tests)_
 
 _More examples will be available soon._
 
