@@ -7,9 +7,10 @@
 # Features
 
 **Beginner Friendly**
-- One-click installation of the complete LaTeX environment on Windows
+- One-click installation of the complete LaTeX and SageMath environment on Windows
 - Clear and common project structure as in other projects
 - Preconfigured LaTeX commands and environments
+- Preconfigured SageMath functions
 
 **Optimized for use with VS Code**
 - Preconfigured VS Code for use with LaTeX
