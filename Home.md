@@ -58,8 +58,8 @@ The following examples were created with different templates, however, they are 
 * **Using [HTL_Labor-Template](https://github.com/hampoelz/HTL_Labor-Template/wiki):**
   - [HTL_Labor-Template.pdf](https://github.com/hampoelz/HTL_Labor-Template/releases/download/build/HTL_Labor-Template.pdf)_, source code: [hampoelz/HTL_Labor-Template/tests/](https://github.com/hampoelz/HTL_Labor-Template/tree/main/tests)_
   - [HTL_Labor_AktiveFilter.pdf](https://github.com/hampoelz/HTL_Labor_AktiveFilter/releases/download/build/HTL_Labor_AktiveFilter.pdf)_, source code: [hampoelz/HTL_Labor_AktiveFilter](https://github.com/hampoelz/HTL_Labor_AktiveFilter)_
-  - HTL_Labor_StromquelleNIV
-  - HTL_Labor_Spannungsstabilisierung
+  - [HTL_Labor_StromquelleNIV](https://github.com/hampoelz/HTL_Labor_StromquelleNIV/releases/download/build/HTL_Labor_StromquelleNIV.pdf)_, source code: [hampoelz/HTL_Labor_StromquelleNIV](https://github.com/hampoelz/HTL_Labor_StromquelleNIV)_
+  - [HTL_Labor_Spannungsstabilisierung](https://github.com/hampoelz/HTL_Labor_Spannungsstabilisierung/releases/download/build/HTL_Labor_Spannungsstabilisierung.pdf)_, source code: [hampoelz/HTL_Labor_Spannungsstabilisierung](https://github.com/hampoelz/HTL_Labor_Spannungsstabilisierung)_
   - HTL_FilterAnalyse
 
 
