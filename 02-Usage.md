@@ -28,7 +28,7 @@
 
 # Basics
 
-As this template is based on the base template _([hampoelz/LaTeX-Template](https://github.com/hampoelz/LaTeX-Template))_ and adds some commands and configurations for technical and scientific use, it is assumed that you are already familiar with the basics of the base template. On this page only the added commands and configurations are documented. The basic documentation of the base template can be found at [hampoelz/LaTeX-Template/wiki/02-Usage](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage). Knowledge about Python and SageMath is also recommended for the use of the template.
+As this template is based on the base template _([hampoelz/LaTeX-Template](https://github.com/hampoelz/LaTeX-Template/wiki))_ and adds some commands and configurations for technical and scientific use, it is assumed that you are already familiar with the basics of the base template. On this page only the added commands and configurations are documented. The basic documentation of the base template can be found at [hampoelz/LaTeX-Template/wiki/02-Usage](https://github.com/hampoelz/LaTeX-Template/wiki/02-Usage). Knowledge about Python and SageMath is also recommended for the use of the template.
 
 To help you get started with SageMath, here is a useful overview: [doc.sagemath.org/html/en/](https://doc.sagemath.org/html/en/). You can also play around a bit, and test your code by using SageMathCell to run your Sage code online before you use it: [sagecell.sagemath.org](https://sagecell.sagemath.org/). I strongly recommend testing complex code in SageMathCell beforehand, especially for larger documents, to avoid some headaches.
 
