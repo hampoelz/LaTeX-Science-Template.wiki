@@ -9,7 +9,7 @@
 
 ## Automatic Setup (Windows)
 
-This project comes with script that will install and configure all the necessary software on first run and set up your document based on this template. No administrative permissions are required.
+This project includes a script that will install and configure all the necessary software on first run and set up your document based on this template. No administrative permissions are required.
 
 **Important:** In case you have already installed TeXLive before April 2023, update your installation to TeXLive 2023 or a newer version, or just uninstall the old TeXLive before running this installation script.
 
